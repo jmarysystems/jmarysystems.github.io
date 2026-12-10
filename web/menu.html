@@ -203,6 +203,40 @@ nav .btn{margin-left:auto}
 .mj-frame{width:100%;height:calc(100vh - 190px);min-height:520px;border:0;display:block;background:#f4f6f9}
 .mj-aviso{padding:30px 4px;color:#5b6b7e;font-size:.95rem}
 @media(max-width:720px){.mj-app{flex-direction:column}.mj-sidebar{width:100%;flex:none}}
+</style>
+<style>
+/* Diagrama de pastas do Menu JMary: pasta central com os projetos ao redor */
+.mj-secao[data-diagrama] .mj-cards{display:none}
+.mj-diagrama{position:relative;overflow:hidden}
+.mj-diagrama svg.mj-setas{position:absolute;left:0;top:0;z-index:1;pointer-events:none;overflow:visible}
+.mj-diagrama svg.mj-setas line{stroke:#9aa8b8;stroke-width:3;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset .55s ease,opacity .45s ease}
+.mj-diagrama--animado svg.mj-setas line{stroke-dashoffset:0;opacity:1}
+.mj-pasta{position:absolute;left:50%;top:50%;translate:-50% -50%;width:150px;height:104px;z-index:2;display:block;text-decoration:none;cursor:pointer;background:linear-gradient(#f8fafc,#dde3ea);border:2px solid #8fa0b3;border-radius:8px;box-shadow:0 3px 8px rgba(16,35,59,.18);transition:left .6s cubic-bezier(.22,1,.36,1),top .6s cubic-bezier(.22,1,.36,1),opacity .45s ease,transform .6s cubic-bezier(.22,1,.36,1),box-shadow .18s ease}
+.mj-pasta:hover{transform:translateY(-6px) scale(1.04);box-shadow:0 10px 22px rgba(16,35,59,.28);z-index:3}
+.mj-pasta--entra{opacity:0;transform:scale(.55)}
+.mj-pasta-aba{position:absolute;top:-11px;left:10px;width:58px;height:12px;background:#cdd5de;border:2px solid #8fa0b3;border-bottom:0;border-radius:6px 8px 0 0}
+.mj-pasta-faixa{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);background:#2f7fd1;color:#fff;font-weight:700;font-size:11px;line-height:1.25;letter-spacing:.03em;text-align:center;padding:7px 6px}
+.mj-pasta-central{width:200px;height:128px;cursor:default;background:linear-gradient(#fdeceb,#f3c1c1);border-color:#a83232;animation:mj-flutuar 3.2s ease-in-out 1.2s infinite}
+.mj-pasta-central .mj-pasta-aba{width:76px;background:#e8b4b4;border-color:#a83232}
+.mj-pasta-central .mj-pasta-faixa{background:#c62828;font-size:16px;padding:10px 8px}
+@keyframes mj-flutuar{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.mj-diagrama--compacto .mj-pasta{width:112px;height:96px}
+.mj-diagrama--compacto .mj-pasta-faixa{font-size:10px;padding:6px 4px}
+.mj-diagrama--compacto .mj-pasta-central{width:160px;height:110px}
+.mj-diagrama--compacto .mj-pasta-central .mj-pasta-faixa{font-size:14px}
+.mj-diagrama--estatico .mj-pasta,.mj-diagrama--estatico svg.mj-setas line{transition:none!important}
+@media (max-width:860px){
+  .mj-diagrama{height:auto!important;display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:12px 0}
+  .mj-diagrama svg.mj-setas{display:none}
+  .mj-diagrama .mj-pasta{position:static;left:auto;top:auto;translate:none;width:auto;height:104px}
+  .mj-diagrama .mj-pasta-central{grid-column:1/-1;justify-self:center;width:min(220px,100%)}
+  .mj-diagrama .mj-pasta--entra{opacity:1;transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .mj-pasta{transition:none!important}
+  .mj-pasta-central{animation:none}
+  .mj-diagrama svg.mj-setas line{transition:none!important;stroke-dashoffset:0!important;opacity:1!important}
+}
 </style></head>
 <body>
 <header class="hd">
@@ -225,7 +259,7 @@ nav .btn{margin-left:auto}
     </div>
   </div>
 </header>
-<div class="menu"><a class="mj-burger" href="https://www.jmarysystems.com.br/web/menu.html?v=4" aria-label="Abrir menu JMary"><span></span><span></span><span></span></a><a href="https://www.jmarysystems.com.br">Home</a><a href="https://www.jmarysystems.com.br/Cota-Certa/">Cotação</a><a href="https://www.jmarysystems.com.br/Armazenados-E-Nao-Expostos/">Armazenados e não expostos</a></div>
+<div class="menu"><a class="mj-burger" href="https://www.jmarysystems.com.br/web/menu.html?v=5" aria-label="Abrir menu JMary"><span></span><span></span><span></span></a><a href="https://www.jmarysystems.com.br">Home</a><a href="https://www.jmarysystems.com.br/Cota-Certa/">Cotação</a><a href="https://www.jmarysystems.com.br/Armazenados-E-Nao-Expostos/">Armazenados e não expostos</a></div>
 <div class="mj-app">
   <aside class="mj-sidebar">
     <div class="mj-marca"><span class="mj-marca-icone">▣</span> Menu JMary</div>
@@ -282,7 +316,7 @@ nav .btn{margin-left:auto}
       </div>
     </section>
 
-    <section class="mj-secao" data-view="sistemas" hidden>
+    <section class="mj-secao" data-view="sistemas" data-diagrama="Sistemas" hidden>
       <div class="mj-cards">
         <a class="mj-card" href="https://www.jmarysystems.com.br/Cota-Certa/">
           <div class="mj-arte"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
@@ -332,7 +366,7 @@ nav .btn{margin-left:auto}
       </div>
     </section>
 
-    <section class="mj-secao" data-view="operacional" hidden>
+    <section class="mj-secao" data-view="operacional" data-diagrama="Operacional" hidden>
       <div class="mj-cards">
         <a class="mj-card" href="https://www.jmarysystems.com.br/Armazenados-E-Nao-Expostos/">
           <div class="mj-arte"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
@@ -369,7 +403,7 @@ nav .btn{margin-left:auto}
       </div>
     </section>
 
-    <section class="mj-secao" data-view="estoque" hidden>
+    <section class="mj-secao" data-view="estoque" data-diagrama="Estoque" hidden>
       <div class="mj-cards">
         <a class="mj-card" href="https://www.jmarysystems.com.br/Produtos-Sistema/">
           <div class="mj-arte"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
@@ -424,7 +458,7 @@ nav .btn{margin-left:auto}
     <section class="mj-secao" data-view="app" hidden>
       <iframe id="frame-app" class="mj-frame" title="Sistema" src="about:blank"></iframe>
     </section>
-    <section class="mj-secao" data-view="comercial" hidden>
+    <section class="mj-secao" data-view="comercial" data-diagrama="Comercial" hidden>
       <div class="mj-cards">
         <a class="mj-card" href="https://www.jmarysystems.com.br/Fornecedores/">
           <div class="mj-arte"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
@@ -529,7 +563,7 @@ nav .btn{margin-left:auto}
         </a>
 </div>
     </section>
-    <section class="mj-secao" data-view="financeiro" hidden>
+    <section class="mj-secao" data-view="financeiro" data-diagrama="Financeiro" hidden>
       <div class="mj-cards">
         <a class="mj-card" href="#contas-pagar" data-ir="fin-pagar">
           <div class="mj-arte"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
@@ -562,7 +596,7 @@ nav .btn{margin-left:auto}
       </div>
     </section>
 
-    <section class="mj-secao" data-view="contabilidade" hidden>
+    <section class="mj-secao" data-view="contabilidade" data-diagrama="Contabilidade" hidden>
       <div class="mj-cards">
         <a class="mj-card" href="https://www.jmarysystems.com.br/NCM/">
           <div class="mj-arte"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
@@ -602,7 +636,7 @@ nav .btn{margin-left:auto}
       </div>
     </section>
 
-    <section class="mj-secao" data-view="usuarios" hidden>
+    <section class="mj-secao" data-view="usuarios" data-diagrama="Configurações" hidden>
       <div class="mj-cards">
         <a class="mj-card" href="https://www.jmarysystems.com.br/Usuarios/">
           <div class="mj-arte"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
@@ -639,7 +673,7 @@ nav .btn{margin-left:auto}
     <section class="mj-secao" data-view="usu-lista" hidden><p class="mj-aviso">Usuários — em construção.</p></section>
     <section class="mj-secao" data-view="usu-acesso" hidden><p class="mj-aviso">Controle de Acesso — em construção.</p></section>
     <section class="mj-secao" data-view="usu-estab" hidden><p class="mj-aviso">Estabelecimentos — em construção.</p></section>
-    <section class="mj-secao" data-view="fiscal" hidden>
+    <section class="mj-secao" data-view="fiscal" data-diagrama="Fiscal" hidden>
       <div class="mj-cards">
         <a class="mj-card" href="#fiscal-entrada" data-ir="fiscal-entrada">
           <div class="mj-arte"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
@@ -735,6 +769,207 @@ nav .btn{margin-left:auto}
       abrirApp(this.getAttribute('data-app'), this.getAttribute('data-rota'));
     });
   }
+})();
+</script>
+<script>
+/* Diagrama de pastas do Menu JMary: renderiza as pastas a partir dos cartoes
+   da secao (titulo, href e data-ir). A pasta central leva o nome da secao
+   (atributo data-diagrama); as satelites abrem o projeto do cartao. */
+(function(){
+  var REDUZIR = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var ANEL = window.matchMedia ? window.matchMedia('(min-width: 861px)') : null;
+
+  function esc(s){
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  /* Posicoes das pastas numa elipse ao redor do centro. Primeiro satelite no
+     topo (-90 graus), demais no sentido horario. rx limitado para a pasta nao
+     sair da borda; ry cresce com o numero de pastas. */
+  function layout(n, w){
+    var ry = n <= 3 ? 150 : (n <= 5 ? 180 : 205);
+    var rx = Math.min(0.44*w, 440, w/2 - 95);
+    var h = 2*ry + 170;
+    var cx = w/2, cy = h/2, pts = [];
+    for (var i=0;i<n;i++){
+      var a = (-90 + i*360/n) * Math.PI/180;
+      pts.push({x: cx + rx*Math.cos(a), y: cy + ry*Math.sin(a)});
+    }
+    return {cx:cx, cy:cy, rx:rx, ry:ry, h:h, pts:pts};
+  }
+
+  function irPara(alvo){
+    var secoes = document.querySelectorAll('[data-view]');
+    for (var i=0;i<secoes.length;i++) secoes[i].hidden = secoes[i].getAttribute('data-view') !== alvo;
+    var itens = document.querySelectorAll('.mj-item');
+    for (var j=0;j<itens.length;j++) itens[j].classList.toggle('ativo', itens[j].getAttribute('data-ir') === alvo);
+    mostrarDiagrama(alvo);
+  }
+
+  function mostrarDiagrama(nome){
+    var velho = document.querySelector('.mj-diagrama');
+    if (velho) velho.remove();
+    var secao = document.querySelector('[data-view="'+nome+'"]');
+    if (!secao || !secao.hasAttribute('data-diagrama')) return;
+    var cartoes = secao.querySelectorAll('.mj-card');
+    if (!cartoes.length) return;
+    var diag = document.createElement('div');
+    diag.className = 'mj-diagrama';
+    secao.appendChild(diag);
+    var svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('class','mj-setas');
+    svg.setAttribute('aria-hidden','true');
+    svg.innerHTML = '<defs><marker id="mj-seta-ponta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa8b8"/></marker></defs>';
+    diag.appendChild(svg);
+    var centro = document.createElement('div');
+    centro.className = 'mj-pasta mj-pasta-central mj-pasta--entra';
+    centro.innerHTML = '<span class="mj-pasta-aba"></span><span class="mj-pasta-faixa">'+esc(secao.getAttribute('data-diagrama'))+'</span>';
+    diag.appendChild(centro);
+    var pastas = [];
+    for (var i=0;i<cartoes.length;i++){
+      var c = cartoes[i];
+      var t = c.querySelector('.mj-titulo');
+      var a = document.createElement('a');
+      a.className = 'mj-pasta mj-pasta--entra';
+      a.href = c.getAttribute('href') || '#';
+      var ir = c.getAttribute('data-ir');
+      if (ir){
+        a.setAttribute('data-pasta-ir', ir);
+        a.addEventListener('click', function(ev){
+          ev.preventDefault();
+          irPara(this.getAttribute('data-pasta-ir'));
+        });
+      }
+      a.innerHTML = '<span class="mj-pasta-aba"></span><span class="mj-pasta-faixa">'+esc(t ? t.textContent.trim() : '')+'</span>';
+      diag.appendChild(a);
+      pastas.push(a);
+    }
+    posicionar(diag, centro, pastas, svg, true);
+  }
+
+  function posicionar(diag, centro, pastas, svg, animar){
+    var anel = ANEL ? ANEL.matches : true;
+    var w = diag.clientWidth;
+    if (!anel || !w){
+      diag.style.height = '';
+      diag.classList.remove('mj-diagrama--compacto');
+      centro.style.left = ''; centro.style.top = '';
+      centro.classList.remove('mj-pasta--entra');
+      for (var i=0;i<pastas.length;i++){
+        pastas[i].style.left = ''; pastas[i].style.top = '';
+        pastas[i].style.opacity = ''; pastas[i].style.transitionDelay = '';
+        pastas[i].classList.remove('mj-pasta--entra');
+      }
+      diag.classList.add('mj-diagrama--animado');
+      return;
+    }
+    var lay = layout(pastas.length, w);
+    diag.style.height = lay.h + 'px';
+    diag.classList.toggle('mj-diagrama--compacto', w < 720);
+    svg.setAttribute('width', w);
+    svg.setAttribute('height', lay.h);
+    svg.setAttribute('viewBox', '0 0 ' + w + ' ' + lay.h);
+    centro.style.left = lay.cx + 'px';
+    centro.style.top = lay.cy + 'px';
+    var velhas = svg.querySelectorAll('line');
+    for (var k=0;k<velhas.length;k++) velhas[k].remove();
+    /* A seta vai da borda da pasta central ate a borda da satelite: a folga
+       de cada ponta e a distancia do centro a borda do retangulo naquela
+       direcao, para a ponta ficar visivel e encostada na pasta. */
+    var compacto = w < 720;
+    var chw = compacto ? 160 : 200, chh = compacto ? 110 : 128;
+    var swh = compacto ? 112 : 150, shh = compacto ? 96 : 104;
+    function borda(hw, hh, ux, uy){
+      var dx = Math.abs(ux) < 1e-6 ? Infinity : hw/Math.abs(ux);
+      var dy = Math.abs(uy) < 1e-6 ? Infinity : hh/Math.abs(uy);
+      return Math.min(dx, dy);
+    }
+    for (var j=0;j<lay.pts.length;j++){
+      var pt = lay.pts[j];
+      var dx = pt.x - lay.cx, dy = pt.y - lay.cy;
+      var d = Math.sqrt(dx*dx + dy*dy) || 1;
+      var ux = dx/d, uy = dy/d;
+      var e1 = borda(chw/2, chh/2, ux, uy) - 2;
+      var e2 = borda(swh/2, shh/2, ux, uy) + 6;
+      var ln = document.createElementNS('http://www.w3.org/2000/svg','line');
+      ln.setAttribute('x1', (lay.cx + ux*e1).toFixed(1));
+      ln.setAttribute('y1', (lay.cy + uy*e1).toFixed(1));
+      ln.setAttribute('x2', (pt.x - ux*e2).toFixed(1));
+      ln.setAttribute('y2', (pt.y - uy*e2).toFixed(1));
+      ln.setAttribute('class', 'mj-seta');
+      ln.setAttribute('pathLength', '1');
+      ln.setAttribute('marker-end', 'url(#mj-seta-ponta)');
+      if (animar && !REDUZIR) ln.style.transitionDelay = (pastas.length*70 + 250 + j*60) + 'ms';
+      svg.appendChild(ln);
+    }
+    var entrar = animar && !REDUZIR;
+    for (var m=0;m<pastas.length;m++){
+      var p = pastas[m], q = lay.pts[m];
+      if (entrar){
+        p.style.left = lay.cx + 'px';
+        p.style.top = lay.cy + 'px';
+        p.style.transitionDelay = (m*70) + 'ms';
+      } else {
+        p.style.transitionDelay = '';
+        p.classList.remove('mj-pasta--entra');
+        p.style.left = q.x + 'px';
+        p.style.top = q.y + 'px';
+      }
+    }
+    if (entrar){
+      requestAnimationFrame(function(){
+        requestAnimationFrame(function(){
+          for (var m=0;m<pastas.length;m++){
+            var p = pastas[m], q = lay.pts[m];
+            p.style.left = q.x + 'px';
+            p.style.top = q.y + 'px';
+            p.classList.remove('mj-pasta--entra');
+          }
+          centro.classList.remove('mj-pasta--entra');
+          diag.classList.add('mj-diagrama--animado');
+          setTimeout(function(){
+            for (var m=0;m<pastas.length;m++) pastas[m].style.transitionDelay = '';
+          }, pastas.length*70 + 900);
+        });
+      });
+    } else {
+      centro.classList.remove('mj-pasta--entra');
+      diag.classList.add('mj-diagrama--animado');
+    }
+  }
+
+  /* Ao trocar de secao pela sidebar ou pelos cartoes de inicio, renderiza o
+     diagrama da nova secao (a navegacao em si continua no script anterior). */
+  var alvos = document.querySelectorAll('[data-ir]');
+  for (var i=0;i<alvos.length;i++){
+    alvos[i].addEventListener('click', function(){
+      mostrarDiagrama(this.getAttribute('data-ir'));
+    });
+  }
+
+  /* Se uma secao com diagrama ja estiver visivel ao carregar, renderiza. */
+  var visiveis = document.querySelectorAll('.mj-secao:not([hidden])');
+  for (var v=0;v<visiveis.length;v++){
+    if (visiveis[v].hasAttribute('data-diagrama')) mostrarDiagrama(visiveis[v].getAttribute('data-view'));
+  }
+
+  /* Reposiciona o diagrama visivel ao redimensionar a janela (sem replay). */
+  var resizeTimer = null;
+  window.addEventListener('resize', function(){
+    if (resizeTimer) clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function(){
+      var diag = document.querySelector('.mj-diagrama');
+      if (!diag) return;
+      var secao = diag.parentElement;
+      if (!secao || secao.hidden) return;
+      var centro = diag.querySelector('.mj-pasta-central');
+      var pastas = diag.querySelectorAll('.mj-pasta:not(.mj-pasta-central)');
+      var svg = diag.querySelector('svg.mj-setas');
+      diag.classList.add('mj-diagrama--estatico');
+      posicionar(diag, centro, pastas, svg, false);
+      setTimeout(function(){ diag.classList.remove('mj-diagrama--estatico'); }, 50);
+    }, 200);
+  });
 })();
 </script>
 <script>
