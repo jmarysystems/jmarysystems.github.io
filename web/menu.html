@@ -216,13 +216,9 @@ nav .btn{margin-left:auto}
 .mj-pasta--entra{opacity:0;transform:scale(.55)}
 .mj-pasta-aba{position:absolute;top:-11px;left:10px;width:58px;height:12px;background:#cdd5de;border:2px solid #8fa0b3;border-bottom:0;border-radius:6px 8px 0 0}
 .mj-pasta-faixa{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);background:#2f7fd1;color:#fff;font-weight:700;font-size:11px;line-height:1.25;letter-spacing:.03em;text-align:center;padding:7px 6px}
-.mj-pasta-central{width:200px;height:128px;cursor:default;animation:mj-flutuar 3.2s ease-in-out 1.2s infinite}
-.mj-pasta-central .mj-pasta-aba{width:76px}
-.mj-pasta-central .mj-pasta-faixa{font-size:16px;padding:10px 8px}
-/* Só a pasta central do Estoque é vermelha; nas demais seções ela é azul como as satélites */
-.mj-pasta-central--vermelha{background:linear-gradient(#fdeceb,#f3c1c1);border-color:#a83232}
-.mj-pasta-central--vermelha .mj-pasta-aba{background:#e8b4b4;border-color:#a83232}
-.mj-pasta-central--vermelha .mj-pasta-faixa{background:#c62828}
+.mj-pasta-central{width:200px;height:128px;cursor:default;background:linear-gradient(#fdeceb,#f3c1c1);border-color:#a83232;animation:mj-flutuar 3.2s ease-in-out 1.2s infinite}
+.mj-pasta-central .mj-pasta-aba{width:76px;background:#e8b4b4;border-color:#a83232}
+.mj-pasta-central .mj-pasta-faixa{background:#c62828;font-size:16px;padding:10px 8px}
 @keyframes mj-flutuar{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 .mj-diagrama--compacto .mj-pasta{width:112px;height:96px}
 .mj-diagrama--compacto .mj-pasta-faixa{font-size:10px;padding:6px 4px}
@@ -263,7 +259,7 @@ nav .btn{margin-left:auto}
     </div>
   </div>
 </header>
-<div class="menu"><a class="mj-burger" href="https://www.jmarysystems.com.br/web/menu.html?v=5" aria-label="Abrir menu JMary"><span></span><span></span><span></span></a><a href="https://www.jmarysystems.com.br">Home</a><a href="https://www.jmarysystems.com.br/Cota-Certa/">Cotação</a><a href="https://www.jmarysystems.com.br/Armazenados-E-Nao-Expostos/">Armazenados e não expostos</a></div>
+<div class="menu"><a class="mj-burger" href="https://www.jmarysystems.com.br/web/menu.html?v=6" aria-label="Abrir menu JMary"><span></span><span></span><span></span></a><a href="https://www.jmarysystems.com.br">Home</a><a href="https://www.jmarysystems.com.br/Cota-Certa/">Cotação</a><a href="https://www.jmarysystems.com.br/Armazenados-E-Nao-Expostos/">Armazenados e não expostos</a></div>
 <div class="mj-app">
   <aside class="mj-sidebar">
     <div class="mj-marca"><span class="mj-marca-icone">▣</span> Menu JMary</div>
@@ -827,8 +823,6 @@ nav .btn{margin-left:auto}
     diag.appendChild(svg);
     var centro = document.createElement('div');
     centro.className = 'mj-pasta mj-pasta-central mj-pasta--entra';
-    /* Só a pasta central do Estoque é vermelha */
-    if (secao.getAttribute('data-diagrama') === 'Estoque') centro.classList.add('mj-pasta-central--vermelha');
     centro.innerHTML = '<span class="mj-pasta-aba"></span><span class="mj-pasta-faixa">'+esc(secao.getAttribute('data-diagrama'))+'</span>';
     diag.appendChild(centro);
     var pastas = [];
