@@ -238,7 +238,7 @@ nav .btn{margin-left:auto}
   .mj-diagrama svg.mj-setas line{transition:none!important;stroke-dashoffset:0!important;opacity:1!important}
 }
 
-/* Abas Base, Compras e Precificação do Comercial v20261225f */
+/* Abas Base, Compras, Precificação, Negociações, Marketing e Cadastro Produtos do Comercial v20261226g */
 .mj-abas{display:flex;gap:4px;border-bottom:2px solid #d7e0ea;margin:-14px 0 14px;padding:0 2px}
 .mj-aba{appearance:none;border:1px solid #d7e0ea;border-bottom:0;background:#eef3f9;color:#35506e;font:600 14px Arial,sans-serif;padding:10px 22px;border-radius:9px 9px 0 0;cursor:pointer}
 .mj-aba.ativa{background:#fff;color:#173a6b;box-shadow:inset 0 3px 0 #2f7fd1;margin-bottom:-2px;padding-bottom:12px}
@@ -473,10 +473,16 @@ nav .btn{margin-left:auto}
         <button type="button" class="mj-aba ativa" role="tab" aria-selected="true" data-aba="base">Base</button>
         <button type="button" class="mj-aba" role="tab" aria-selected="false" data-aba="compras">Compras</button>
         <button type="button" class="mj-aba" role="tab" aria-selected="false" data-aba="vendas">Precificação</button>
+        <button type="button" class="mj-aba" role="tab" aria-selected="false" data-aba="negociacoes">Negociações</button>
+        <button type="button" class="mj-aba" role="tab" aria-selected="false" data-aba="marketing">Marketing</button>
+        <button type="button" class="mj-aba" role="tab" aria-selected="false" data-aba="cadastro-produtos">Cadastro Produtos</button>
       </div>
       <div class="mj-aba-painel" role="tabpanel" aria-label="Base" data-painel="base"></div>
       <div class="mj-aba-painel" role="tabpanel" aria-label="Compras" data-painel="compras" hidden></div>
       <div class="mj-aba-painel" role="tabpanel" aria-label="Precificação" data-painel="vendas" hidden></div>
+      <div class="mj-aba-painel" role="tabpanel" aria-label="Negociações" data-painel="negociacoes" hidden></div>
+      <div class="mj-aba-painel" role="tabpanel" aria-label="Marketing" data-painel="marketing" hidden></div>
+      <div class="mj-aba-painel" role="tabpanel" aria-label="Cadastro Produtos" data-painel="cadastro-produtos" hidden></div>
       <div class="mj-cards">
         <a class="mj-card" href="https://www.jmarysystems.com.br/Fornecedores/">
           <div class="mj-arte"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
@@ -621,6 +627,15 @@ nav .btn{margin-left:auto}
 <text x="48" y="72" font-family="Arial" font-size="12" font-weight="bold" text-anchor="middle" fill="#2b3a4a">R$</text>
 </svg></div>
           <div class="mj-titulo t-estoque">ANÁLISE DE PREÇO</div>
+        </a>
+        <a class="mj-card" href="https://www.jmarysystems.com.br/Produtos-Sistema/">
+          <div class="mj-arte"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+<path d="M16 32 L48 18 L80 32 L48 46 Z" fill="#e8f4f6" stroke="#0f7b8a" stroke-width="3" stroke-linejoin="round"/>
+<path d="M16 32v32l32 14 32-14V32" fill="#f4fbfc" stroke="#0f7b8a" stroke-width="3" stroke-linejoin="round"/>
+<path d="M48 46v32" stroke="#0f7b8a" stroke-width="3"/>
+<path d="M64 24v10M70 27v10M76 30v10" stroke="#2b3a4a" stroke-width="2.6" stroke-linecap="round"/>
+</svg></div>
+          <div class="mj-titulo t-comercial">PRODUTOS</div>
         </a>
 </div>
     </section>
@@ -902,13 +917,25 @@ nav .btn{margin-left:auto}
       }
       var compras = {'COTAÇÃO':1,'SUGESTÃO DE PEDIDO':1,'PEDIDO DE TRANSFERÊNCIA':1,'PEDIDO DE COMPRA':1};
       var vendas = {'HISTÓRICO DE CUSTOS':1,'VARIAÇÃO DE MARKUP':1,'VARIAÇÃO DE MARGENS':1,'ANÁLISE DE PREÇO':1};
+      var negociacoes = {'PONTOS EXTRAS':1};
+      var marketing = {'ENCARTES':1};
+      var cadastroProdutos = {'PRODUTOS':1};
       var filtrados = [];
       for (var k=0;k<cartoes.length;k++){
         var titulo = cartoes[k].querySelector('.mj-titulo');
         var nomeTitulo = titulo ? titulo.textContent.trim() : '';
         var ehCompras = !!compras[nomeTitulo];
         var ehVendas = !!vendas[nomeTitulo];
-        if (abaNome === 'compras' ? ehCompras : (abaNome === 'vendas' ? ehVendas : (!ehCompras && !ehVendas))) filtrados.push(cartoes[k]);
+        var ehNegociacoes = !!negociacoes[nomeTitulo];
+        var ehMarketing = !!marketing[nomeTitulo];
+        var ehCadastroProdutos = !!cadastroProdutos[nomeTitulo];
+        var mostrar = abaNome === 'compras' ? ehCompras
+          : abaNome === 'vendas' ? ehVendas
+          : abaNome === 'negociacoes' ? ehNegociacoes
+          : abaNome === 'marketing' ? ehMarketing
+          : abaNome === 'cadastro-produtos' ? ehCadastroProdutos
+          : (!ehCompras && !ehVendas && !ehNegociacoes && !ehMarketing && !ehCadastroProdutos);
+        if (mostrar) filtrados.push(cartoes[k]);
       }
       cartoes = filtrados;
       var paineis = secao.querySelectorAll('[data-painel]');
@@ -926,7 +953,8 @@ nav .btn{margin-left:auto}
     diag.appendChild(svg);
     var centro = document.createElement('div');
     centro.className = 'mj-pasta mj-pasta-central mj-pasta--entra';
-    centro.innerHTML = '<span class="mj-pasta-aba"></span><span class="mj-pasta-faixa">'+esc(nome === 'comercial' && abaNome === 'compras' ? 'Compras' : (nome === 'comercial' && abaNome === 'vendas' ? 'Precificação' : secao.getAttribute('data-diagrama')))+'</span>';
+    var nomesCentro = {compras:'Compras', vendas:'Precificação', negociacoes:'Negociações', marketing:'Marketing', 'cadastro-produtos':'Cadastro Produtos'};
+    centro.innerHTML = '<span class="mj-pasta-aba"></span><span class="mj-pasta-faixa">'+esc(nome === 'comercial' && nomesCentro[abaNome] ? nomesCentro[abaNome] : secao.getAttribute('data-diagrama'))+'</span>';
     diag.appendChild(centro);
     var pastas = [];
     for (var i=0;i<cartoes.length;i++){
