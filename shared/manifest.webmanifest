@@ -1,0 +1,18 @@
+{
+  "name": "JMarySystems — Portal de Sistemas",
+  "short_name": "JMarySystems",
+  "description": "Portal unificado dos sistemas de gestão, estoque, preços, compras e BI da JMarySystems.",
+  "start_url": "/web/menu.html",
+  "display": "standalone",
+  "background_color": "#0f233b",
+  "theme_color": "#15549e",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "/shared/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
