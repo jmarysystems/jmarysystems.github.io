@@ -1,764 +1,1196 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>JMarySystems — Portal de Sistemas</title>
-  <meta name="description" content="Portal unificado JMarySystems: mais de 30 módulos para gestão de estoque, preços, compras, cotações, encartes, validade, fiscal/XML e Power BI.">
-  <meta name="theme-color" content="#15549e">
-  <link rel="canonical" href="https://www.jmarysystems.com.br/web/menu.html">
-  <link rel="icon" type="image/svg+xml" href="../shared/favicon.svg">
-  <link rel="manifest" href="../shared/manifest.webmanifest">
-  <meta property="og:title" content="JMarySystems — Portal de Sistemas">
-  <meta property="og:description" content="Acesse todos os sistemas de gestão de varejo: estoque, preços, compras, cotações, cadastros, fiscal/XML e BI em um só lugar.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://www.jmarysystems.com.br/web/menu.html">
-  <meta property="og:image" content="https://www.jmarysystems.com.br/assets/logo-jmary.png">
-  <meta name="twitter:card" content="summary">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../shared/tokens.css?v=1">
-  <link rel="stylesheet" href="../shared/ui.css?v=1">
-  <style>
-    .portal-header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: color-mix(in srgb, var(--jm-surface) 92%, transparent);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--jm-border);
-    }
-    .portal-header-inner {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 12px 20px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--jm-ink);
-      margin-right: auto;
-    }
-    .brand img {
-      width: 38px;
-      height: 38px;
-      border-radius: 9px;
-      object-fit: contain;
-      background: #fff;
-      border: 1px solid var(--jm-border);
-      padding: 2px;
-    }
-    .brand-txt strong {
-      display: block;
-      font: 800 1.05rem/1.1 var(--jm-font-display);
-      letter-spacing: -0.02em;
-    }
-    .brand-txt small {
-      display: block;
-      color: var(--jm-ink-muted);
-      font-size: 0.72rem;
-    }
-    .search-box {
-      position: relative;
-      flex: 1 1 260px;
-      max-width: 420px;
-    }
-    .search-box input {
-      width: 100%;
-      padding: 9px 56px 9px 36px;
-      border: 1px solid var(--jm-border);
-      border-radius: var(--jm-radius-pill);
-      background: var(--jm-bg);
-      color: var(--jm-ink);
-      font: 500 0.9rem var(--jm-font);
-      transition: border-color 0.15s, box-shadow 0.15s;
-    }
-    .search-box input:focus {
-      outline: none;
-      border-color: var(--jm-brand);
-      box-shadow: 0 0 0 3px var(--jm-brand-soft);
-      background: var(--jm-surface);
-    }
-    .search-ico {
-      position: absolute;
-      left: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--jm-ink-subtle);
-      pointer-events: none;
-      font-size: 0.9rem;
-    }
-    .search-kbd {
-      position: absolute;
-      right: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      font: 600 0.68rem var(--jm-font-mono);
-      color: var(--jm-ink-subtle);
-      border: 1px solid var(--jm-border);
-      background: var(--jm-surface);
-      padding: 2px 6px;
-      border-radius: 5px;
-      pointer-events: none;
-    }
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .icon-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: var(--jm-radius-sm);
-      border: 1px solid var(--jm-border);
-      background: var(--jm-surface);
-      color: var(--jm-ink);
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      font-size: 1rem;
-    }
-    .icon-btn:hover { background: var(--jm-surface-hover); border-color: var(--jm-border-strong); }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Menu JMary — JMarySystems | Sistemas para controlar o seu estoque</title>
+<meta name="description" content="Quatro sistemas para controlar o estoque e as compras: Armazenados e não expostos, Conta Certa - Inventários, Ressuprimento Automático e Cota-Certa. Peça uma demonstração pelo WhatsApp.">
+<meta property="og:title" content="JMarySystems | Sistemas para controlar o seu estoque">
+<meta property="og:description" content="Depósito, inventário, abastecimento das lojas e cotação com fornecedores em quatro sistemas. Peça uma demonstração.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F4EF;--surface:#fff;--ink:#0E1B16;--muted:#51605A;--line:#D3D8CD;--lime:#D7F34A;--wa:#0B7A3E;--deep:#0E1B16;--on-deep:#EEF3EC;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0D1511;--surface:#16221B;--ink:#EEF3EC;--muted:#9BB0A5;--line:#263A2F;--deep:#050A07;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0D1511;--surface:#16221B;--ink:#EEF3EC;--muted:#9BB0A5;--line:#263A2F;--deep:#050A07;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 "Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:49}
+h1,h2,h3{font-family:"Familjen Grotesk","Arial Narrow",system-ui,sans-serif;font-weight:700;margin:0;letter-spacing:-.03em;line-height:1.02}
+h1{font-size:clamp(2.7rem,8vw,5.4rem);line-height:.96;letter-spacing:-.04em}
+h2{font-size:clamp(2rem,5vw,3.3rem)}
+p{margin:0}
+mark{background:var(--lime);color:#0E1B16;padding:0 .14em;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 1rem "Public Sans",system-ui,sans-serif;text-decoration:none;border:2px solid transparent;border-radius:999px;padding:13px 24px;cursor:pointer}
+.btn.wa{background:var(--wa);color:#fff}.btn.lm{background:var(--lime);color:#0E1B16}.btn.ln{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn:hover{filter:brightness(1.08)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:68px}
+.lg{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:700 1.25rem "Familjen Grotesk",system-ui,sans-serif;letter-spacing:-.02em;margin-right:auto}
+.lg img{height:44px;width:auto;background:#fff;border-radius:6px;padding:2px;border:1px solid var(--line)}
+nav a.l{display:none;color:var(--ink);text-decoration:none;font-weight:600}
+@media(min-width:760px){nav a.l{display:block}}
+nav .btn{padding:9px 18px}
+.hero{display:grid;gap:40px;padding:52px 0 76px;align-items:center}
+@media(min-width:900px){.hero{grid-template-columns:1.15fr .85fr;gap:56px}}
+.hero p.lead{font-size:1.25rem;color:var(--muted);max-width:32em;margin:22px 0 28px}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.feed{background:var(--deep);color:#EEF3EC;border-radius:18px;padding:18px;min-height:340px}
+.feed h4{margin:0 0 4px;font:600 .85rem "Public Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#9BB0A5;display:flex;align-items:center;gap:8px}
+.feed h4::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--lime);animation:pl 1.6s ease-in-out infinite}
+@keyframes pl{50%{opacity:.3}}
+.ev{display:flex;align-items:center;gap:12px;padding:12px;border-radius:10px;background:rgba(255,255,255,.07);margin-top:10px;animation:ev .5s ease-out}
+@keyframes ev{from{opacity:0;transform:translateY(-14px)}}
+.ev div{flex:1;font-size:.95rem;line-height:1.35}.ev small{display:block;color:#9BB0A5;font-size:.78rem}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.ch{font:600 .75rem "Public Sans",sans-serif;color:#0E1B16;padding:3px 10px;border-radius:99px;flex:none}
+.arm{background:#FFB454}.inv{background:#D7F34A}.res{background:#7DD3FC}
+.feed p{font-size:.8rem;color:#9BB0A5;margin-top:14px}
+.sec{padding:76px 0}
+.sub{color:var(--muted);font-size:1.15rem;max-width:36em;margin-top:14px}
+.opts{display:grid;gap:14px;margin-top:30px}
+@media(min-width:800px){.opts{grid-template-columns:repeat(3,1fr)}}
+.opt{font:700 1.35rem/1.15 "Familjen Grotesk",system-ui,sans-serif;letter-spacing:-.02em;text-align:left;background:var(--surface);color:var(--ink);border:2px solid var(--line);border-radius:16px;padding:22px;cursor:pointer;min-height:130px;transition:transform .15s,border-color .15s}
+.opt:hover{transform:translateY(-3px);border-color:var(--ink)}
+.opt[aria-pressed="true"]{background:var(--lime);color:#0E1B16;border-color:#0E1B16}
+.opt small{display:block;font:600 .8rem "Public Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;opacity:.65;margin-bottom:8px}
+#res{margin-top:18px;background:var(--deep);color:#EEF3EC;border-radius:18px;padding:26px;scroll-margin-top:90px}
+#res[hidden]{display:none}
+#res .k{font:600 .8rem "Public Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--lime)}
+#res h3{font-size:clamp(1.7rem,4vw,2.4rem);margin:8px 0 10px}
+#res ul,.sy ul{margin:14px 0 20px;padding:0;list-style:none}
+#res li,.sy li{padding-left:22px;position:relative;margin-top:6px}
+#res li::before,.sy li::before{content:"";position:absolute;left:0;top:.6em;width:10px;height:10px;background:var(--lime);border-radius:2px}
+#res .row{display:flex;gap:12px;flex-wrap:wrap}
+.sy{display:grid;gap:24px;padding:38px 0;border-top:2px solid var(--ink)}
+@media(min-width:760px){.sy{grid-template-columns:190px 1fr;gap:40px}}
+.sy img{width:170px;height:auto;border-radius:4px;box-shadow:0 10px 26px rgba(0,0,0,.28);display:block}
+.sy .no{font:600 .8rem "Public Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sy h3{font-size:clamp(1.9rem,4.4vw,2.9rem);margin:6px 0 10px}
+.sy .for{font-weight:600;font-size:1.15rem}
+.sy p+p{margin-top:8px;color:var(--muted)}
+.flash{animation:fl 1.8s ease-out}
+@keyframes fl{0%,40%{background:var(--lime)}100%{background:transparent}}
+.steps{display:grid;gap:26px;margin-top:34px}
+@media(min-width:800px){.steps{grid-template-columns:repeat(3,1fr)}}
+.steps h3{font-size:1.6rem;margin:12px 0 6px}.steps p{color:var(--muted)}
+.n{display:inline-block;background:var(--lime);color:#0E1B16;font:700 2.4rem "Familjen Grotesk",sans-serif;padding:0 .3em;border-radius:10px}
+.ot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;font:700 clamp(1.5rem,4vw,2.3rem) "Familjen Grotesk",sans-serif;letter-spacing:-.02em}
+.ot:last-child{border-bottom:1px solid var(--line)}
+.ot span{font:400 1rem "Public Sans",sans-serif;color:var(--muted)}
+.ot:hover b{background:var(--lime);color:#0E1B16}
+.ot b{border-radius:6px;padding:0 .1em}
+.end{background:var(--deep);color:#EEF3EC;padding:84px 0;margin-top:40px}
+.end p{color:#B7C7BD;font-size:1.2rem;margin:16px 0 28px}
+.end .btn.wa{font-size:1.3rem;padding:16px 30px}
+footer{padding:26px 0 90px;color:var(--muted);font-size:.9rem}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.fab::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid var(--wa);animation:rg 2s ease-out infinite}
+@keyframes rg{from{transform:scale(1);opacity:.9}to{transform:scale(1.6);opacity:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ev,.flash,.fab::after,.feed h4::before{animation:none}.opt{transition:none}}
+.hd{position:relative;background:#000;display:flex;flex-wrap:wrap;align-items:stretch;overflow:hidden;color:#fff}
+.hd canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.hd>*{position:relative;z-index:2}
+.hd>canvas{position:absolute}
+.hl{background:#fff;display:flex;align-items:center;justify-content:center;height:96px;flex:none}
+.hl img{height:100%;width:auto;display:block}
+.inf{flex:1;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:8px;padding:8px 14px;min-width:0}
+.ph{display:flex;align-items:center;gap:8px;text-decoration:none;color:#000}
+.pi{width:44px;height:44px;flex:none}
+.ph span{background:#fff;padding:0 6px;font-family:Arial,Helvetica,sans-serif}
+.ph .a{font-size:1rem}.ph .b{font-size:1.35rem}
+.so{display:flex;gap:8px}.so a{display:block;width:36px;height:36px}.so svg{width:100%;height:100%;display:block}
+.mid{order:3;flex:1 0 100%;height:104px;position:relative;overflow:hidden}
+.nm{position:absolute;top:8px;left:0;right:0;text-align:center;z-index:2;padding:0 8px}
+.nm b{display:block;font:700 clamp(1.8rem,6vw,2.6rem)/1.1 "Familjen Grotesk",system-ui,sans-serif;letter-spacing:-.02em;text-shadow:0 0 18px rgba(0,255,65,.5)}
+.nm span{display:block;font-size:.8rem;color:#B9C8D6}
+.rd{position:absolute;left:0;right:0;bottom:0;height:22px;background:#2A3B4D;z-index:1}
+.rd::before{content:"";position:absolute;left:0;right:0;top:9px;height:3px;background:repeating-linear-gradient(90deg,#F5B700 0 18px,transparent 18px 36px);background-size:36px 3px;animation:rdl 1s linear infinite}
+@keyframes rdl{to{background-position:-36px 0}}
+.tk{position:absolute;bottom:18px;left:-140px;width:104px;height:auto;z-index:3;animation:drv 9s linear infinite}
+@keyframes drv{from{left:-140px}to{left:100%}}
+.wh{transform-box:fill-box;transform-origin:center;animation:whl .5s linear infinite}
+@keyframes whl{to{transform:rotate(360deg)}}
+@media(min-width:760px){.hl{height:150px}.mid{order:0;flex:1;height:150px}.inf{flex:none;width:340px;padding:8px 18px}.nm{top:30px}.ph .b{font-size:1.65rem}.pi{width:50px;height:50px}.so a{width:40px;height:40px}.tk{width:124px;bottom:20px}}
+nav .btn{margin-left:auto}
+@media(prefers-reduced-motion:reduce){.rd::before,.tk,.wh{animation:none}.tk{left:20px}}
+.bn{position:relative;overflow:hidden;max-width:1200px;margin:0 auto;background:#07111A;color:#EAF0F5;border-radius:12px;display:grid;gap:20px;padding:24px 20px 70px}
+@media(min-width:900px){.bn{grid-template-columns:1fr 1.7fr .9fr;align-items:center;gap:26px;padding:30px 30px 74px;min-height:410px}}
+.bn>*{position:relative;z-index:2}
+.bn>canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;opacity:.32;pointer-events:none}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{height:60px;width:auto;background:#fff;border-radius:6px;padding:2px}
+.brand b{font:800 clamp(1.6rem,4.5vw,2.2rem) "Familjen Grotesk",system-ui,sans-serif;letter-spacing:-.02em}
+.bn h1{font:800 clamp(1.7rem,4.6vw,2.6rem)/1.08 "Familjen Grotesk",system-ui,sans-serif;letter-spacing:-.02em;margin:16px 0 10px}
+.bn .tag{color:#B9C8D6}
+.prods{display:grid;gap:12px}
+@media(min-width:560px){.prods{grid-template-columns:repeat(2,1fr)}}@media(min-width:1000px){.prods{grid-template-columns:repeat(4,1fr)}}
+.pc{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.16);border-radius:10px;padding:10px;animation:pc 9s ease-in-out infinite}
+.pc:nth-child(2){animation-delay:3s}.pc:nth-child(3){animation-delay:6s}
+@media(min-width:560px){.pc{flex-direction:column;text-align:center}}
+.pc img{width:88px;height:auto;border-radius:3px;box-shadow:0 2px 10px rgba(0,0,0,.5);flex:none}
+.pc b{display:block;font:800 1.02rem/1.15 "Familjen Grotesk",system-ui,sans-serif}
+.pc span{display:block;color:#B9C8D6;font-size:.88rem;line-height:1.3;margin-top:3px}
+@keyframes pc{0%,30%{transform:translateY(-6px) scale(1.04);border-color:#F5B700;box-shadow:0 0 22px rgba(245,183,0,.45)}36%,100%{transform:none;border-color:rgba(255,255,255,.16);box-shadow:none}}
+.bcta{display:grid;gap:12px}
+.bcta p{font-weight:600;color:#F5B700}
+.bwa,.bsite{display:flex;align-items:center;gap:10px;text-decoration:none;border-radius:8px;padding:12px 16px;font-weight:600;position:relative}
+.bwa{background:#128C4B;color:#fff;font-size:1.05rem}
+.bwa::after{content:"";position:absolute;inset:0;border-radius:8px;border:2px solid #25D366;animation:ring 1.8s ease-out infinite}
+@keyframes ring{from{transform:scale(1);opacity:.9}to{transform:scale(1.14,1.35);opacity:0}}
+.bwa small{display:block;font-weight:400;font-size:.95rem}
+.bsite{border:2px solid rgba(255,255,255,.4);color:#fff}
+.bsite:hover,.bwa:hover{filter:brightness(1.1)}
+.scan{position:absolute;top:0;bottom:0;left:-4%;width:3px;z-index:4;pointer-events:none;background:linear-gradient(transparent,#F5B700 30%,#F5B700 70%,transparent);box-shadow:0 0 18px 2px #F5B700;animation:scan 7s linear infinite}
+@keyframes scan{from{left:-4%}to{left:104%}}
+.road{position:absolute;left:0;right:0;bottom:0;height:26px;background:#2A3B4D;z-index:2}
+.road::before{content:"";position:absolute;left:0;right:0;top:12px;height:3px;background:repeating-linear-gradient(90deg,#F5B700 0 20px,transparent 20px 40px);background-size:40px 3px;animation:rdb 1s linear infinite}
+@keyframes rdb{to{background-position:-40px 0}}
+.truck{position:absolute;bottom:22px;left:-160px;width:130px;height:auto;z-index:3;animation:drive 11s linear infinite}
+@keyframes drive{from{left:-160px}to{left:100%}}
+.bw{transform-box:fill-box;transform-origin:center;animation:bw .5s linear infinite}
+@keyframes bw{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.pc,.bwa::after,.scan,.road::before,.truck,.bw{animation:none}.bwa::after{display:none}.scan{display:none}.truck{left:20px}}
+.menu{display:flex;align-items:center;flex-wrap:wrap;gap:26px;background:#2A3B4D;padding:11px 20px;font-family:Arial,Helvetica,sans-serif}
+.menu a{color:#fff;text-decoration:none;font-size:1.05rem;font-weight:400}
+.menu a:hover{text-decoration:underline}
+</style>
+<style>.mj-burger{display:inline-flex;flex-direction:column;justify-content:center;gap:3px;width:30px;height:30px;padding:5px;background:#fff;border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.25);flex:0 0 auto;text-decoration:none}.mj-burger span{display:block;height:4px;background:#D32F2F;border-radius:1px}.mj-burger:hover span{background:#B71C1C}</style><style>
+.mj-app{display:flex;align-items:stretch;background:#eef1f5;font-family:Arial,Helvetica,sans-serif;min-height:calc(100vh - 140px)}
+.mj-sidebar{width:224px;flex:0 0 224px;background:#10233b;color:#cfdcec;display:flex;flex-direction:column;padding:18px 12px;gap:4px}
+.mj-marca{display:flex;align-items:center;gap:10px;margin:0 0 18px 6px;font-weight:700;color:#fff;letter-spacing:.2px;font-size:1rem}
+.mj-marca-icone{width:34px;height:34px;border-radius:9px;background:#2f7fd1;color:#fff;display:grid;place-items:center;font-size:18px}
+.mj-nav{display:flex;flex-direction:column;gap:4px}
+.mj-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;color:#cfdcec;font-weight:500;font-size:.93rem;text-decoration:none;border:0}
+.mj-item:hover{background:rgba(255,255,255,.07);color:#fff;text-decoration:none}
+.mj-item.ativo{background:#2f7fd1;color:#fff}
+.mj-icone{width:18px;text-align:center;opacity:.9;font-size:.95rem}
+.mj-conteudo{flex:1;min-width:0;background:#eef1f5;padding:26px 30px}
+.mj-cards{display:flex;gap:22px;flex-wrap:wrap}
+.mj-card{display:block;width:186px;background:#fff;border:1px solid #cfd6df;border-radius:6px;overflow:hidden;text-decoration:none;color:#111;box-shadow:0 2px 6px rgba(0,0,0,.08);transition:transform .15s,box-shadow .15s}
+.mj-card:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.14)}
+.mj-arte{height:112px;display:grid;place-items:center;background:#fbfbfb;border-bottom:1px solid #e5e9ee}
+.mj-titulo{padding:9px 8px;text-align:center;font-weight:700;font-size:.86rem;letter-spacing:.05em;color:#fff}
+.t-estoque{background:#2b3a4a}
+.t-comercial{background:#0f7b8a}
+.t-financeiro{background:#c62828}
+.t-sub{background:#6a4c93}
+.t-familia{background:#c9761f}
+.t-verde{background:#2e7d32}
+.mj-secao[hidden]{display:none}
+.mj-passos{display:grid;gap:18px;max-width:980px}
+.mj-guia-link{display:block;text-decoration:none;transition:box-shadow .15s,border-color .15s}
+.mj-guia-link:hover{border-color:#2f6fbf;box-shadow:0 6px 18px rgba(47,111,191,.15)}
+.mj-guia-link .mj-abrir{display:inline-block;margin-top:10px;background:#2f6fbf;color:#fff;
+  font-size:13px;font-weight:600;padding:8px 14px;border-radius:8px}
 
-    .wrap {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 26px 20px 64px;
-    }
-    .hero {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-      margin-bottom: 22px;
-    }
-    .hero h1 {
-      margin: 0;
-      font: 800 clamp(1.55rem, 3vw, 2.15rem)/1.12 var(--jm-font-display);
-      letter-spacing: -0.03em;
-    }
-    .hero p {
-      margin: 6px 0 0;
-      color: var(--jm-ink-muted);
-      font-size: 0.96rem;
-      max-width: 58ch;
-    }
-    .hero-stats {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .stat-pill {
-      background: var(--jm-surface);
-      border: 1px solid var(--jm-border);
-      border-radius: var(--jm-radius);
-      padding: 8px 14px;
-      display: flex;
-      align-items: baseline;
-      gap: 6px;
-      box-shadow: var(--jm-shadow-sm);
-    }
-    .stat-pill strong { font: 800 1.05rem var(--jm-font-display); color: var(--jm-brand); }
-    .stat-pill span { font-size: 0.78rem; color: var(--jm-ink-muted); }
+.mj-guia{border:1px solid #dfe5ec;border-radius:12px;background:#fff;padding:18px 20px}
+.mj-guia h3{margin:0 0 4px;font-size:17px;color:#173a6b}
+.mj-guia p.sub{margin:0 0 12px;color:#5b6b80;font-size:13px}
+.mj-passo{display:flex;gap:12px;padding:10px 0;border-top:1px dashed #e6ebf2}
+.mj-passo:first-of-type{border-top:none}
+.mj-passo-num{flex:0 0 26px;height:26px;border-radius:50%;background:#2f6fbf;color:#fff;
+  font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.mj-passo-txt{font-size:14px;color:#2b3a4a;line-height:1.45}
+.mj-passo-txt b{color:#173a6b}
 
-    .cats-nav {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 4px 2px 14px;
-      margin-bottom: 14px;
-      scrollbar-width: thin;
-    }
-    .cat-btn {
-      flex: 0 0 auto;
-      border: 1px solid var(--jm-border);
-      background: var(--jm-surface);
-      color: var(--jm-ink-muted);
-      border-radius: var(--jm-radius-pill);
-      padding: 7px 14px;
-      font: 600 0.84rem var(--jm-font);
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.15s;
-    }
-    .cat-btn:hover { color: var(--jm-ink); border-color: var(--jm-border-strong); }
-    .cat-btn[aria-pressed="true"] {
-      background: var(--jm-brand);
-      border-color: var(--jm-brand);
-      color: #fff;
-    }
-    .cat-btn .cnt { opacity: 0.78; margin-left: 4px; font-weight: 500; }
+.mj-frame{width:100%;height:calc(100vh - 190px);min-height:520px;border:0;display:block;background:#f4f6f9}
+.mj-aviso{padding:30px 4px;color:#5b6b7e;font-size:.95rem}
+@media(max-width:720px){.mj-app{flex-direction:column}.mj-sidebar{width:100%;flex:none}}
+</style>
+<style>
+/* Diagrama de pastas do Menu JMary: pasta central com os projetos ao redor */
+.mj-secao[data-diagrama] .mj-cards{display:none}
+.mj-diagrama{position:relative;overflow:hidden}
+.mj-diagrama svg.mj-setas{position:absolute;left:0;top:0;z-index:1;pointer-events:none;overflow:visible}
+.mj-diagrama svg.mj-setas line{stroke:#9aa8b8;stroke-width:3;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset .55s ease,opacity .45s ease}
+.mj-diagrama--animado svg.mj-setas line{stroke-dashoffset:0;opacity:1}
+.mj-pasta{position:absolute;left:50%;top:50%;translate:-50% -50%;width:150px;height:104px;z-index:2;display:block;text-decoration:none;cursor:pointer;background:linear-gradient(#f8fafc,#dde3ea);border:2px solid #8fa0b3;border-radius:8px;box-shadow:0 3px 8px rgba(16,35,59,.18);transition:left .6s cubic-bezier(.22,1,.36,1),top .6s cubic-bezier(.22,1,.36,1),opacity .45s ease,transform .6s cubic-bezier(.22,1,.36,1),box-shadow .18s ease}
+.mj-pasta:hover{transform:translateY(-6px) scale(1.04);box-shadow:0 10px 22px rgba(16,35,59,.28);z-index:3}
+.mj-pasta--entra{opacity:0;transform:scale(.55)}
+.mj-pasta-aba{position:absolute;top:-11px;left:10px;width:58px;height:12px;background:#cdd5de;border:2px solid #8fa0b3;border-bottom:0;border-radius:6px 8px 0 0}
+.mj-pasta-faixa{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);background:#2f7fd1;color:#fff;font-weight:700;font-size:11px;line-height:1.25;letter-spacing:.03em;text-align:center;padding:7px 6px}
+.mj-pasta-central{width:200px;height:128px;cursor:default;background:linear-gradient(#fdeceb,#f3c1c1);border-color:#a83232;animation:mj-flutuar 3.2s ease-in-out 1.2s infinite}
+.mj-pasta-central .mj-pasta-aba{width:76px;background:#e8b4b4;border-color:#a83232}
+.mj-pasta-central .mj-pasta-faixa{background:#c62828;font-size:16px;padding:10px 8px}
+@keyframes mj-flutuar{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.mj-diagrama--compacto .mj-pasta{width:112px;height:96px}
+.mj-diagrama--compacto .mj-pasta-faixa{font-size:10px;padding:6px 4px}
+.mj-diagrama--compacto .mj-pasta-central{width:160px;height:110px}
+.mj-diagrama--compacto .mj-pasta-central .mj-pasta-faixa{font-size:14px}
+.mj-diagrama--estatico .mj-pasta,.mj-diagrama--estatico svg.mj-setas line{transition:none!important}
+@media (max-width:860px){
+  .mj-diagrama{height:auto!important;display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:12px 0}
+  .mj-diagrama svg.mj-setas{display:none}
+  .mj-diagrama .mj-pasta{position:relative;left:auto;top:auto;translate:none;width:auto;height:104px}
+  .mj-diagrama .mj-pasta-central{grid-column:1/-1;justify-self:center;width:min(220px,100%)}
+  .mj-diagrama .mj-pasta--entra{opacity:1;transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .mj-pasta{transition:none!important}
+  .mj-pasta-central{animation:none}
+  .mj-diagrama svg.mj-setas line{transition:none!important;stroke-dashoffset:0!important;opacity:1!important}
+}
 
-    .sec-title {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin: 26px 0 12px;
-    }
-    .sec-title h2 {
-      margin: 0;
-      font: 700 1.05rem var(--jm-font-display);
-      letter-spacing: -0.01em;
-    }
-    .sec-title small { color: var(--jm-ink-subtle); font-size: 0.8rem; }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 14px;
-    }
-    .card {
-      position: relative;
-      background: var(--jm-surface);
-      border: 1px solid var(--jm-border);
-      border-radius: var(--jm-radius);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      box-shadow: var(--jm-shadow-sm);
-      transition: transform 0.14s, border-color 0.14s, box-shadow 0.14s;
-    }
-    .card:hover {
-      transform: translateY(-2px);
-      border-color: var(--jm-brand);
-      box-shadow: var(--jm-shadow);
-    }
-    .card-top {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-    }
-    .card-ico {
-      width: 40px;
-      height: 40px;
-      flex: 0 0 40px;
-      border-radius: 10px;
-      background: var(--jm-brand-soft);
-      color: var(--jm-brand);
-      display: grid;
-      place-items: center;
-      font-size: 1.15rem;
-      font-weight: 700;
-    }
-    .card-ico.c-est { background: var(--jm-ok-bg); color: var(--jm-ok); }
-    .card-ico.c-com { background: var(--jm-warn-bg); color: var(--jm-warn); }
-    .card-ico.c-fis { background: var(--jm-danger-bg); color: var(--jm-danger); }
-    .card-ico.c-cad { background: var(--jm-info-bg); color: var(--jm-info); }
-    .card-head { flex: 1; min-width: 0; }
-    .card-head h3 {
-      margin: 0;
-      font: 700 0.96rem/1.25 var(--jm-font-display);
-      color: var(--jm-ink);
-    }
-    .card-cat {
-      display: inline-block;
-      margin-top: 3px;
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--jm-ink-subtle);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    .fav-btn {
-      border: 0;
-      background: transparent;
-      color: var(--jm-ink-subtle);
-      cursor: pointer;
-      font-size: 1.05rem;
-      line-height: 1;
-      padding: 4px;
-      border-radius: 6px;
-    }
-    .fav-btn:hover { background: var(--jm-bg-elev); color: var(--jm-warn); }
-    .fav-btn.on { color: #e69500; }
-    .card-desc {
-      margin: 0;
-      font-size: 0.84rem;
-      color: var(--jm-ink-muted);
-      line-height: 1.45;
-      flex: 1;
-    }
-    .card-foot {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 4px;
-    }
-    .card-foot .open-main {
-      flex: 1;
-      font-size: 0.82rem;
-      padding: 7px 12px;
-    }
-    .card-foot .open-inline {
-      font-size: 0.78rem;
-      padding: 7px 10px;
-      color: var(--jm-ink-muted);
-    }
-
-    .recent-strip {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 8px;
-    }
-    .recent-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: var(--jm-radius-pill);
-      background: var(--jm-surface);
-      border: 1px solid var(--jm-border);
-      color: var(--jm-ink);
-      text-decoration: none;
-      font: 500 0.82rem var(--jm-font);
-    }
-    .recent-chip:hover { border-color: var(--jm-brand); color: var(--jm-brand); }
-
-    .empty {
-      text-align: center;
-      padding: 48px 20px;
-      background: var(--jm-surface);
-      border: 1px dashed var(--jm-border-strong);
-      border-radius: var(--jm-radius-lg);
-      color: var(--jm-ink-muted);
-    }
-    .empty strong { display: block; color: var(--jm-ink); margin-bottom: 6px; font-size: 1rem; }
-
-    /* Modal / Workspace inline (mantem experiencia de abrir dentro do portal) */
-    .workspace[hidden] { display: none; }
-    .workspace {
-      position: fixed;
-      inset: 0;
-      z-index: 80;
-      background: var(--jm-bg);
-      display: flex;
-      flex-direction: column;
-    }
-    .ws-bar {
-      height: 52px;
-      background: var(--jm-navy);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 0 16px;
-      border-bottom: 1px solid rgba(255,255,255,0.12);
-    }
-    .ws-bar strong { font: 700 0.94rem var(--jm-font-display); margin-right: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .ws-bar .jm-btn { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.2); color: #fff; padding: 6px 12px; font-size: 0.82rem; }
-    .ws-bar .jm-btn:hover { background: rgba(255,255,255,0.22); }
-    .workspace iframe { flex: 1; width: 100%; border: 0; background: #fff; }
-
-    footer.portal-footer {
-      border-top: 1px solid var(--jm-border);
-      background: var(--jm-surface);
-      padding: 20px;
-      color: var(--jm-ink-muted);
-      font-size: 0.84rem;
-    }
-    .footer-inner {
-      max-width: 1280px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .footer-inner a { color: var(--jm-brand); text-decoration: none; font-weight: 600; }
-    .footer-inner a:hover { text-decoration: underline; }
-
-    @media (max-width: 640px) {
-      .portal-header-inner { padding: 10px 14px; }
-      .search-box { order: 3; max-width: none; flex: 1 0 100%; }
-      .search-kbd { display: none; }
-      .wrap { padding: 18px 14px 48px; }
-      .grid { grid-template-columns: 1fr; }
-      .wa-label { display: none; }
-    }
-  </style>
-</head>
+/* Abas Base, Compras, Precificação, Negociações, Marketing e Cadastro Produtos do Comercial v20261226i */
+.mj-abas{display:flex;gap:4px;border-bottom:2px solid #d7e0ea;margin:-14px 0 14px;padding:0 2px}
+.mj-aba{appearance:none;border:1px solid #d7e0ea;border-bottom:0;background:#eef3f9;color:#35506e;font:600 14px Arial,sans-serif;padding:10px 22px;border-radius:9px 9px 0 0;cursor:pointer}
+.mj-aba.ativa{background:#fff;color:#173a6b;box-shadow:inset 0 3px 0 #2f7fd1;margin-bottom:-2px;padding-bottom:12px}
+.mj-aba-painel{min-height:580px}
+</style></head>
 <body>
-  <header class="portal-header">
-    <div class="portal-header-inner">
-      <a class="brand" href="https://www.jmarysystems.com.br/web/menu.html">
-        <img src="../assets/logo-jmary.png" alt="Logo JMarySystems" width="38" height="38">
-        <div class="brand-txt">
-          <strong>JMarySystems</strong>
-          <small>Portal de Sistemas</small>
-        </div>
-      </a>
+<header class="hd">
+  <canvas id="mx" aria-hidden="true"></canvas>
+  <div class="hl"><img src="data:image/png;base64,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" alt="Logotipo da JMarySystems"></div>
+  <div class="mid">
+    <div class="nm"><b>JMarySystems</b><span>Software, Redes, Segurança, Manutenção</span></div>
+    <div class="rd"></div>
+    <svg class="tk" viewBox="0 0 80 42" aria-hidden="true"><rect x="0" y="4" width="52" height="26" fill="#D62F2F"/><text x="26" y="16.500" text-anchor="middle" textLength="46" lengthAdjust="spacingAndGlyphs" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="7.400" fill="#fff">JMarySystems</text><text x="26" y="26" text-anchor="middle" textLength="36" lengthAdjust="spacingAndGlyphs" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="6.400" fill="#fff">Informática</text><path d="M54 12H66L74 22V32H54Z" fill="#EAF0F5"/><path d="M57 15H65L70 22H57Z" fill="#07111A"/><rect x="0" y="30" width="74" height="4" fill="#EAF0F5"/><g class="wh"><circle cx="12" cy="36" r="6" fill="#12263A" stroke="#EAF0F5" stroke-width="1.5"/><line x1="12" y1="31" x2="12" y2="41" stroke="#EAF0F5"/></g><g class="wh"><circle cx="62" cy="36" r="6" fill="#12263A" stroke="#EAF0F5" stroke-width="1.5"/><line x1="62" y1="31" x2="62" y2="41" stroke="#EAF0F5"/></g></svg>
+  </div>
+  <div class="inf">
+    <a class="ph" data-wa="Olá, gostaria de mais informações!" href="https://wa.me/5585981931133" aria-label="Chamar a JMarySystems no WhatsApp">
+      <svg class="pi" viewBox="0 0 50 50" aria-hidden="true"><circle cx="25" cy="25" r="22.5" fill="none" stroke="#fff" stroke-width="3"/><path fill="#fff" transform="translate(-1.4 -1.4) scale(1.2)" d="M30.6 26.4c-1.3-.8-2.7-1.6-3.5-.4l-.8 1.1c-.5.6-1.2.5-2.2 0-2.3-1.2-4.3-3-5.4-5.3-.4-.9-.5-1.5.1-2l1-.9c1-.9.2-2-.5-3.3-.8-1.4-1.4-1.8-2.4-1.2-1.6 1-2.5 2.5-2 4.7 1 4.3 5.4 8.8 9.7 10 2 .5 3.9-.2 5-1.7.8-1.1.4-1.7-.9-2.5z"/></svg>
+      <span class="a">85</span><span class="b">98193-1133</span>
+    </a>
+    <div class="so">
+      <a href="https://www.jmarysystems.com.br/web/index.html" aria-label="Facebook"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#fff"/><path fill="#1877F2" d="M22 33V21h4l.6-5H22v-3c0-1.4.4-2.3 2.4-2.3H27V6.3C26.6 6.2 25.100 6 23.400 6 19.800 6 17.400 8.200 17.400 12.200V16H13v5h4.400v12z"/></svg></a>
+      <a href="https://www.jmarysystems.com.br/web/index.html" aria-label="Google+"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#fff"/><text x="20" y="26" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="16" fill="#DB4437">G+</text></svg></a>
+      <a href="https://www.jmarysystems.com.br/web/index.html" aria-label="Instagram"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".6" stop-color="#D62976"/><stop offset=".85" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect width="40" height="40" rx="10" fill="url(#ig)"/><rect x="9" y="9" width="22" height="22" rx="6" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="20" cy="20" r="5.5" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="27" cy="13" r="1.6" fill="#fff"/></svg></a>
+    </div>
+  </div>
+</header>
+<div class="menu"><a class="mj-burger" href="https://www.jmarysystems.com.br/web/menu.html?v=6" aria-label="Abrir menu JMary"><span></span><span></span><span></span></a><a href="https://www.jmarysystems.com.br">Home</a><a href="https://www.jmarysystems.com.br/Cota-Certa/">Cotação</a><a href="https://www.jmarysystems.com.br/Armazenados-E-Nao-Expostos/">Armazenados e não expostos</a></div>
+<div class="mj-app">
+  <aside class="mj-sidebar">
+    <div class="mj-marca"><span class="mj-marca-icone">▣</span> Menu JMary</div>
+    <div class="mj-nav">
+      <a class="mj-item ativo" data-ir="sistemas" href="#sistemas"><span class="mj-icone">▦</span>Sistemas</a>
+      <a class="mj-item" data-ir="operacional" href="#operacional"><span class="mj-icone">⚙</span>Operacional</a>
+      <a class="mj-item" data-ir="comercial" href="#comercial"><span class="mj-icone">≡</span>Comercial</a>
+      <a class="mj-item" data-ir="estoque" href="#estoque"><span class="mj-icone">▤</span>Estoque</a>
+      <a class="mj-item" data-ir="financeiro" href="#financeiro"><span class="mj-icone">▥</span>Financeiro</a>
+      <a class="mj-item" data-ir="fiscal" href="#fiscal"><span class="mj-icone">▧</span>Fiscal</a>
+      <a class="mj-item" data-ir="contabilidade" href="#contabilidade"><span class="mj-icone">▤</span>Contabilidade</a>
+      <a class="mj-item" data-ir="usuarios" href="#configuracoes"><span class="mj-icone">◉</span>Configurações</a>
+      <a class="mj-item" data-ir="passos" href="#passo-a-passo"><span class="mj-icone">▷</span>Passo a Passo</a>
+    </div>
+  </aside>
 
-      <div class="search-box" role="search">
-        <span class="search-ico" aria-hidden="true">⌕</span>
-        <input id="busca" type="search" placeholder="Buscar sistema, cadastro ou guia…" aria-label="Buscar sistema, cadastro ou guia" autocomplete="off">
-        <span class="search-kbd" aria-hidden="true">/</span>
-      </div>
-
-      <div class="header-actions">
-        <button id="tema-btn" class="icon-btn" type="button" title="Alternar tema claro/escuro" aria-label="Alternar tema claro/escuro">◐</button>
-        <a class="jm-btn jm-btn-accent" href="https://wa.me/5585981931133" target="_blank" rel="noopener noreferrer" aria-label="Suporte no WhatsApp">
-          <span aria-hidden="true">✆</span>
-          <span class="wa-label">85 98193-1133</span>
+  <main class="mj-conteudo">
+    <section class="mj-secao" data-view="inicio">
+      <div class="mj-cards">
+        <a class="mj-card" data-ir="estoque" href="#estoque">
+          <div class="mj-arte"><svg width="86" height="86" viewBox="0 0 86 86" aria-hidden="true">
+<rect x="18" y="12" width="44" height="60" rx="4" fill="#f4e3c8" stroke="#8a6a3d" stroke-width="3"/>
+<rect x="30" y="6" width="20" height="12" rx="3" fill="#c9a26a" stroke="#8a6a3d" stroke-width="3"/>
+<circle cx="34" cy="34" r="9" fill="#fff" stroke="#4a7c59" stroke-width="3"/>
+<circle cx="52" cy="34" r="9" fill="#fff" stroke="#4a7c59" stroke-width="3"/>
+<circle cx="34" cy="52" r="9" fill="#fff" stroke="#4a7c59" stroke-width="3"/>
+<circle cx="52" cy="52" r="9" fill="#fff" stroke="#4a7c59" stroke-width="3"/>
+<path d="M60 58 l14 -14 6 6 -14 14 -7 1z" fill="#e8b64c" stroke="#8a6a3d" stroke-width="2"/>
+</svg></div>
+          <div class="mj-titulo t-estoque">ESTOQUE</div>
+        </a>
+        <a class="mj-card" data-ir="comercial" href="#comercial">
+          <div class="mj-arte"><svg width="92" height="86" viewBox="0 0 92 86" aria-hidden="true">
+<path d="M14 44 L44 26 L44 62 Z" fill="#2b8fa8" stroke="#1b6274" stroke-width="3" stroke-linejoin="round"/>
+<rect x="44" y="24" width="26" height="40" rx="6" fill="#e3f1f5" stroke="#1b6274" stroke-width="3"/>
+<rect x="16" y="62" width="20" height="8" rx="3" fill="#1b6274"/>
+<path d="M70 33 h10 M70 44 h10 M70 55 h10" stroke="#e0a63a" stroke-width="4" stroke-linecap="round"/>
+</svg></div>
+          <div class="mj-titulo t-comercial">COMERCIAL</div>
+        </a>
+        <a class="mj-card" data-ir="financeiro" href="#financeiro">
+          <div class="mj-arte"><svg width="92" height="86" viewBox="0 0 92 86" aria-hidden="true">
+<g transform="rotate(-8 46 44)"><rect x="14" y="24" width="64" height="40" rx="5" fill="#b9dfc5" stroke="#2e7d32" stroke-width="3"/><rect x="20" y="30" width="52" height="28" rx="4" fill="none" stroke="#2e7d32" stroke-width="2"/><circle cx="46" cy="44" r="11" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2.5"/><text x="46" y="50" font-family="Arial" font-size="16" font-weight="bold" fill="#2e7d32" text-anchor="middle">R$</text></g>
+<circle cx="68" cy="66" r="11" fill="#f6c453" stroke="#b7791f" stroke-width="3"/><text x="68" y="71" font-family="Arial" font-size="13" font-weight="bold" fill="#7a4d00" text-anchor="middle">$</text>
+</svg></div>
+          <div class="mj-titulo t-financeiro">FINANCEIRO</div>
         </a>
       </div>
-    </div>
-  </header>
+    </section>
 
-  <main class="wrap">
-    <section class="hero">
-      <div>
-        <h1>Todos os seus sistemas em um só lugar</h1>
-        <p>Acesse módulos de preços, estoque, validade, compras, cotações, fiscal/XML, cadastros e painéis Power BI com busca rápida e favoritos salvos no seu navegador.</p>
-      </div>
-      <div class="hero-stats" aria-label="Resumo do portal">
-        <div class="stat-pill"><strong id="stat-modulos">0</strong><span>módulos</span></div>
-        <div class="stat-pill"><strong id="stat-guias">0</strong><span>guias</span></div>
-        <div class="stat-pill"><strong id="stat-favs">0</strong><span>favoritos</span></div>
+    <section class="mj-secao" data-view="sistemas" data-diagrama="Sistemas" hidden>
+      <div class="mj-cards">
+        <a class="mj-card" href="https://www.jmarysystems.com.br/Cota-Certa/">
+          <div class="mj-arte"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+<rect x="18" y="12" width="46" height="62" rx="5" fill="#fff" stroke="#2b3a4a" stroke-width="3"/>
+<path d="M28 26h26M28 36h26M28 46h18" stroke="#9fb0c2" stroke-width="3" stroke-linecap="round"/>
+<circle cx="66" cy="58" r="17" fill="#e8f1fb" stroke="#2f7fd1" stroke-width="3"/>
+<path d="M60 50h12M60 58h12M66 50v18" stroke="#2f7fd1" stroke-width="3" stroke-linecap="round"/>
+</svg></div>
+          <div class="mj-titulo t-estoque">Cota-Certa</div>
+        </a>
+                        <a class="mj-card" href="https://www.jmarysystems.com.br/Analise-De-Preco-De-Venda/">
+          <div class="mj-arte"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+<rect x="14" y="20" width="68" height="56" rx="5" fill="#eef3f9" stroke="#2b3a4a" stroke-width="3"/>
+<path d="M26 58l12-14 9 10 7-8 12 12" fill="none" stroke="#2f6fbf" stroke-width="3"
+      stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="66" cy="34" r="6" fill="#ffd93b" stroke="#b48a00" stroke-width="2.5"/>
+<text x="48" y="72" font-family="Arial" font-size="12" font-weight="bold"
+      text-anchor="middle" fill="#2b3a4a">R$</text>
+</svg></div>
+          <div class="mj-titulo t-estoque">ANÁLISE DE PREÇO</div>
+        </a>
+<a class="mj-card" href="https://www.jmarysystems.com.br/Encartes/">
+          <div class="mj-arte"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+<rect x="20" y="16" width="46" height="60" rx="4" fill="#eef3f9" stroke="#2b3a4a" stroke-width="3"/>
+<rect x="30" y="24" width="46" height="60" rx="4" fill="#fff" stroke="#2b3a4a" stroke-width="3"/>
+<path d="M40 38h26M40 48h26M40 58h16" stroke="#7d93ae" stroke-width="3" stroke-linecap="round"/>
+<circle cx="70" cy="70" r="12" fill="#ffd93b" stroke="#b48a00" stroke-width="2.5"/>
+<text x="70" y="75" font-family="Arial" font-size="12" font-weight="bold"
+      text-anchor="middle" fill="#8a6a00">%</text>
+</svg></div>
+          <div class="mj-titulo t-estoque">ENCARTES</div>
+        </a>
+        <a class="mj-card" href="https://www.jmarysystems.com.br/Armazenados-E-Nao-Expostos/">
+          <div class="mj-arte"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+<path d="M18 34 L48 20 L78 34 L48 48 Z" fill="#e8f4f6" stroke="#0f7b8a" stroke-width="3" stroke-linejoin="round"/>
+<path d="M18 34v26l30 14 30-14V34" fill="#f4fbfc" stroke="#0f7b8a" stroke-width="3" stroke-linejoin="round"/>
+<path d="M48 48v26" stroke="#0f7b8a" stroke-width="3"/>
+<circle cx="62" cy="64" r="11" fill="#fff" stroke="#0f7b8a" stroke-width="3"/>
+<path d="M70 72l8 8" stroke="#0f7b8a" stroke-width="4" stroke-linecap="round"/>
+</svg></div>
+          <div class="mj-titulo t-comercial">Arm. e não Exp.</div>
+        </a>
+        <a class="mj-card" href="https://www.jmarysystems.com.br/Power-BI/">
+          <div class="mj-arte"><svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="30" width="13" height="26" rx="2" fill="#f2c811"/><rect x="26" y="18" width="13" height="38" rx="2" fill="#e8a712"/><rect x="44" y="6" width="13" height="50" rx="2" fill="#b8860b"/></svg></div>
+          <div class="mj-titulo t-comercial">POWER BI</div>
+        </a>
+        <a class="mj-card" href="https://www.jmarysystems.com.br/Pedido-De-Transferencia/">
+          <div class="mj-arte"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+<rect x="22" y="14" width="46" height="62" rx="5" fill="#eef3f9" stroke="#2b3a4a" stroke-width="3"/>
+<path d="M32 30h26M32 40h26M32 50h16" stroke="#9fb0c2" stroke-width="3" stroke-linecap="round"/>
+<circle cx="64" cy="64" r="16" fill="#e8f6ee" stroke="#2e7d32" stroke-width="3"/>
+<path d="M56 64l6 6 11-13" fill="none" stroke="#2e7d32" stroke-width="4"
+      stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div>
+          <div class="mj-titulo t-familia">PEDIDO DE TRANSFERÊNCIA</div>
+        </a>
       </div>
     </section>
 
-    <div id="recentes-wrap" hidden>
-      <div class="sec-title">
-        <h2>Acessados recentemente</h2>
-        <button id="limpar-recentes" class="jm-btn" type="button" style="padding:4px 10px;font-size:0.76rem">Limpar</button>
-      </div>
-      <div id="recentes-list" class="recent-strip"></div>
-    </div>
-
-    <nav class="cats-nav" id="cats-nav" aria-label="Filtrar sistemas por categoria"></nav>
-
-    <section aria-labelledby="titulo-grid">
-      <div class="sec-title">
-        <h2 id="titulo-grid">Sistemas</h2>
-        <small id="contagem-visivel"></small>
-      </div>
-      <div id="grid" class="grid"></div>
-      <div id="vazio" class="empty" hidden>
-        <strong>Nenhum módulo encontrado</strong>
-        Tente outro termo ou limpe os filtros para ver todos os sistemas.
-        <div style="margin-top:12px">
-          <button id="reset-busca" class="jm-btn jm-btn-primary" type="button">Mostrar todos</button>
-        </div>
+    <section class="mj-secao" data-view="operacional" data-diagrama="Operacional" hidden>
+      <div class="mj-cards">
+        <a class="mj-card" href="https://www.jmarysystems.com.br/Armazenados-E-Nao-Expostos/">
+          <div class="mj-arte"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+<rect x="14" y="22" width="68" height="56" rx="4" fill="#eef3f9" stroke="#2b3a4a" stroke-width="3"/>
+<path d="M14 40h68M14 58h68" stroke="#2b3a4a" stroke-width="3"/>
+<rect x="26" y="28" width="14" height="8" rx="2" fill="#fff" stroke="#2b3a4a" stroke-width="2.5"/>
+<rect x="56" y="28" width="14" height="8" rx="2" fill="#fff" stroke="#2b3a4a" stroke-width="2.5"/>
+<rect x="34" y="46" width="14" height="8" rx="2" fill="#fff" stroke="#2b3a4a" stroke-width="2.5"/>
+<rect x="62" y="46" width="14" height="8" rx="2" fill="#fff" stroke="#2b3a4a" stroke-width="2.5"/>
+<rect x="26" y="64" width="14" height="8" rx="2" fill="#fff" stroke="#2b3a4a" stroke-width="2.5"/>
+<rect x="50" y="64" width="14" height="8" rx="2" fill="#fff" stroke="#2b3a4a" stroke-width="2.5"/>
+</svg></div>
+          <div class="mj-titulo t-estoque">ARMAZENADOS E NÃO EXPOSTOS</div>
+        </a>
+        <a class="mj-card" href="https://www.jmarysystems.com.br/Controle-De-Validade/">
+          <div class="mj-arte"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+<rect x="22" y="14" width="52" height="62" rx="6" fill="#eef3f9" stroke="#2b3a4a" stroke-width="3"/>
+<path d="M32 30h32M32 42h32M32 54h20" stroke="#9fb3cc" stroke-width="3" stroke-linecap="round"/>
+<circle cx="70" cy="68" r="16" fill="#fff" stroke="#b3261e" stroke-width="3"/>
+<path d="M70 60v9" stroke="#b3261e" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="70" cy="75" r="2.2" fill="#b3261e"/>
+</svg></div>
+          <div class="mj-titulo t-estoque">CONTROLE DE VALIDADE</div>
+        </a>
+        <a class="mj-card" href="https://www.jmarysystems.com.br/Retorno-Comercial-De-Validade/">
+          <div class="mj-arte"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+<rect x="18" y="20" width="44" height="54" rx="5" fill="#eef3f9" stroke="#2b3a4a" stroke-width="3"/>
+<path d="M27 34h26M27 44h26M27 54h16" stroke="#9fb3cc" stroke-width="3" stroke-linecap="round"/>
+<path d="M62 58l10-10 8 8-10 10z" fill="#fff" stroke="#2f6fbf" stroke-width="3" stroke-linejoin="round"/>
+<path d="M58 74l6-2 2-6" stroke="#2f6fbf" stroke-width="3" stroke-linecap="round"/>
+</svg></div>
+          <div class="mj-titulo t-estoque">RETORNO COMERCIAL DE VALIDADE</div>
+        </a>
       </div>
     </section>
+
+    <section class="mj-secao" data-view="estoque" data-diagrama="Estoque" hidden>
+      <div class="mj-cards">
+        <a class="mj-card" href="https://www.jmarysystems.com.br/Produtos-Sistema/">
+          <div class="mj-arte"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+<path d="M16 32 L48 18 L80 32 L48 46 Z" fill="#e8f4f6" stroke="#0f7b8a" stroke-width="3" stroke-linejoin="round"/>
+<path d="M16 32v32l32 14 32-14V32" fill="#f4fbfc" stroke="#0f7b8a" stroke-width="3" stroke-linejoin="round"/>
+<path d="M48 46v32" stroke="#0f7b8a" stroke-width="3"/>
+<path d="M64 24v10M70 27v10M76 30v10" stroke="#2b3a4a" stroke-width="2.6" stroke-linecap="round"/>
+</svg></div>
+          <div class="mj-titulo t-comercial">PRODUTOS</div>
+        </a>
+        <a class="mj-card" href="https://www.jmarysystems.com.br/Categorias/">
+          <div class="mj-arte"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+<path d="M14 28a5 5 0 0 1 5-5h18l7 8h33a5 5 0 0 1 5 5v36a5 5 0 0 1-5 5H19a5 5 0 0 1-5-5z"
+      fill="#eef3f9" stroke="#2b3a4a" stroke-width="3" stroke-linejoin="round"/>
+<path d="M31 48h34M31 58h24" stroke="#9fb0c2" stroke-width="3" stroke-linecap="round"/>
+</svg></div>
+          <div class="mj-titulo t-estoque">CATEGORIAS</div>
+        </a>
+        <a class="mj-card" href="https://www.jmarysystems.com.br/Subcategorias/">
+          <div class="mj-arte"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+<path d="M10 26a4 4 0 0 1 4-4h14l6 7h22a4 4 0 0 1 4 4v12H10z"
+      fill="#efe9f7" stroke="#6a4c93" stroke-width="3" stroke-linejoin="round"/>
+<path d="M22 42h34l-5 26a4 4 0 0 1-4 3H27a4 4 0 0 1-4-3z"
+      fill="#f7f3fc" stroke="#6a4c93" stroke-width="3" stroke-linejoin="round"/>
+<path d="M58 46h24a4 4 0 0 1 4 4v22a4 4 0 0 1-4 4H58z"
+      fill="#e3d7f3" stroke="#6a4c93" stroke-width="3" stroke-linejoin="round"/>
+</svg></div>
+          <div class="mj-titulo t-sub">SUBCATEGORIAS</div>
+        </a>
+        <a class="mj-card" href="https://www.jmarysystems.com.br/Familias/">
+          <div class="mj-arte"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+<rect x="38" y="12" width="24" height="16" rx="3" fill="#fdf0e2" stroke="#c9761f" stroke-width="3"/>
+<rect x="12" y="66" width="24" height="16" rx="3" fill="#fdf0e2" stroke="#c9761f" stroke-width="3"/>
+<rect x="38" y="66" width="24" height="16" rx="3" fill="#fdf0e2" stroke="#c9761f" stroke-width="3"/>
+<rect x="64" y="66" width="24" height="16" rx="3" fill="#fdf0e2" stroke="#c9761f" stroke-width="3"/>
+<path d="M50 28v18M24 46h52M24 46v20M50 46v20M76 46v20" stroke="#c9761f" stroke-width="3" fill="none"/>
+</svg></div>
+          <div class="mj-titulo t-familia">FAMÍLIAS</div>
+        </a>
+        <a class="mj-card" href="https://www.jmarysystems.com.br/Marca/">
+          <div class="mj-arte"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+<path d="M46 14h22l16 16v22L46 90 8 52z" fill="#eef3fb" stroke="#2f5fa8" stroke-width="3"
+      stroke-linejoin="round"/>
+<circle cx="62" cy="32" r="7" fill="#fff" stroke="#2f5fa8" stroke-width="3"/>
+<path d="M24 44h20M20 54h16" stroke="#9fb3cc" stroke-width="3" stroke-linecap="round"/>
+</svg></div>
+          <div class="mj-titulo t-sub">MARCAS</div>
+        </a>
+      </div>
+    </section>
+
+    <section class="mj-secao" data-view="app" hidden>
+      <iframe id="frame-app" class="mj-frame" title="Sistema" src="about:blank"></iframe>
+    </section>
+    <section class="mj-secao" data-view="comercial" data-diagrama="Comercial" hidden>
+      <div class="mj-abas" role="tablist" aria-label="Abas do Comercial">
+        <button type="button" class="mj-aba ativa" role="tab" aria-selected="true" data-aba="base">Base</button>
+        <button type="button" class="mj-aba" role="tab" aria-selected="false" data-aba="compras">Compras</button>
+        <button type="button" class="mj-aba" role="tab" aria-selected="false" data-aba="vendas">Precificação</button>
+        <button type="button" class="mj-aba" role="tab" aria-selected="false" data-aba="negociacoes">Negociações</button>
+        <button type="button" class="mj-aba" role="tab" aria-selected="false" data-aba="marketing">Marketing</button>
+        <button type="button" class="mj-aba" role="tab" aria-selected="false" data-aba="cadastro-produtos">Cadastro Produtos</button>
+      </div>
+      <div class="mj-aba-painel" role="tabpanel" aria-label="Base" data-painel="base"></div>
+      <div class="mj-aba-painel" role="tabpanel" aria-label="Compras" data-painel="compras" hidden></div>
+      <div class="mj-aba-painel" role="tabpanel" aria-label="Precificação" data-painel="vendas" hidden></div>
+      <div class="mj-aba-painel" role="tabpanel" aria-label="Negociações" data-painel="negociacoes" hidden></div>
+      <div class="mj-aba-painel" role="tabpanel" aria-label="Marketing" data-painel="marketing" hidden></div>
+      <div class="mj-aba-painel" role="tabpanel" aria-label="Cadastro Produtos" data-painel="cadastro-produtos" hidden></div>
+      <div class="mj-cards">
+        <a class="mj-card" href="https://www.jmarysystems.com.br/Fornecedores/">
+          <div class="mj-arte"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+<rect x="10" y="30" width="44" height="30" rx="3" fill="#e8f4f6" stroke="#0f7b8a" stroke-width="3"/>
+<path d="M54 40h14l10 12v8H54z" fill="#f4fbfc" stroke="#0f7b8a" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="28" cy="66" r="8" fill="#fff" stroke="#0f7b8a" stroke-width="3"/>
+<circle cx="68" cy="66" r="8" fill="#fff" stroke="#0f7b8a" stroke-width="3"/>
+<path d="M20 44h24M20 52h16" stroke="#9fb0c2" stroke-width="3" stroke-linecap="round"/>
+</svg></div>
+          <div class="mj-titulo t-comercial">FORNECEDORES</div>
+        </a>
+        <a class="mj-card" href="https://www.jmarysystems.com.br/Produtos-Por-Fornecedores/">
+          <div class="mj-arte"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+<path d="M12 34 L40 20 L68 34 L40 48 Z" fill="#f2ecfa" stroke="#6a4c93" stroke-width="3" stroke-linejoin="round"/>
+<path d="M12 34v26l28 14 28-14V34" fill="#faf7fd" stroke="#6a4c93" stroke-width="3" stroke-linejoin="round"/>
+<path d="M40 48v26" stroke="#6a4c93" stroke-width="3"/>
+<circle cx="66" cy="62" r="9" fill="none" stroke="#c9761f" stroke-width="3"/>
+<circle cx="80" cy="62" r="9" fill="none" stroke="#c9761f" stroke-width="3"/>
+<path d="M75 62h-1" stroke="#c9761f" stroke-width="3"/>
+</svg></div>
+          <div class="mj-titulo t-sub">PROD. POR FORNEC.</div>
+        </a>
+        <a class="mj-card" href="https://www.jmarysystems.com.br/Produtos-Por-Estabelecimento/">
+          <div class="mj-arte"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+<rect x="20" y="30" width="56" height="44" rx="3" fill="#e8f4f6" stroke="#0f7b8a" stroke-width="3"/>
+<path d="M16 30l6-12h52l6 12z" fill="#f4fbfc" stroke="#0f7b8a" stroke-width="3" stroke-linejoin="round"/>
+<rect x="40" y="50" width="16" height="24" fill="#fff" stroke="#0f7b8a" stroke-width="3"/>
+<rect x="28" y="40" width="9" height="9" fill="#fff" stroke="#0f7b8a" stroke-width="2.5"/>
+<rect x="59" y="40" width="9" height="9" fill="#fff" stroke="#0f7b8a" stroke-width="2.5"/>
+</svg></div>
+          <div class="mj-titulo t-sub">PROD. POR ESTAB.</div>
+        </a>
+        <a class="mj-card" href="https://www.jmarysystems.com.br/Cota-Certa/">
+          <div class="mj-arte"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+<rect x="18" y="12" width="46" height="62" rx="5" fill="#fff" stroke="#2b3a4a" stroke-width="3"/>
+<path d="M28 26h26M28 36h26M28 46h18" stroke="#9fb0c2" stroke-width="3" stroke-linecap="round"/>
+<circle cx="66" cy="58" r="17" fill="#e8f1fb" stroke="#2f7fd1" stroke-width="3"/>
+<path d="M60 50h12M60 58h12M66 50v18" stroke="#2f7fd1" stroke-width="3" stroke-linecap="round"/>
+</svg></div>
+          <div class="mj-titulo t-estoque">COTAÇÃO</div>
+        </a>
+        <a class="mj-card" href="https://www.jmarysystems.com.br/Pedido-Para-Compra/">
+          <div class="mj-arte"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+<rect x="22" y="14" width="46" height="62" rx="5" fill="#eef3f9" stroke="#2b3a4a" stroke-width="3"/>
+<path d="M32 30h26M32 40h26M32 50h16" stroke="#9fb0c2" stroke-width="3" stroke-linecap="round"/>
+<circle cx="64" cy="64" r="16" fill="#e8f6ee" stroke="#2e7d32" stroke-width="3"/>
+<path d="M56 64l6 6 11-13" fill="none" stroke="#2e7d32" stroke-width="4"
+      stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div>
+          <div class="mj-titulo t-familia">PEDIDO DE COMPRA</div>
+        </a>
+        <a class="mj-card" href="https://www.jmarysystems.com.br/Pedido-De-Transferencia/">
+          <div class="mj-arte"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+<rect x="22" y="14" width="46" height="62" rx="5" fill="#eef3f9" stroke="#2b3a4a" stroke-width="3"/>
+<path d="M32 30h26M32 40h26M32 50h16" stroke="#9fb0c2" stroke-width="3" stroke-linecap="round"/>
+<circle cx="64" cy="64" r="16" fill="#e8f6ee" stroke="#2e7d32" stroke-width="3"/>
+<path d="M56 64l6 6 11-13" fill="none" stroke="#2e7d32" stroke-width="4"
+      stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div>
+          <div class="mj-titulo t-familia">PEDIDO DE TRANSFERÊNCIA</div>
+        </a>
+        <a class="mj-card" href="https://www.jmarysystems.com.br/Sugestao-De-Pedido/">
+          <div class="mj-arte"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+<rect x="16" y="14" width="52" height="64" rx="5" fill="#eef3f9" stroke="#2b3a4a" stroke-width="3"/>
+<path d="M27 30h30M27 43h30M27 56h18" stroke="#9fb3cc" stroke-width="3" stroke-linecap="round"/>
+<circle cx="66" cy="64" r="16" fill="#fff" stroke="#1f7a4d" stroke-width="3"/>
+<path d="M59 64l5 5 10-11" stroke="#1f7a4d" stroke-width="3" stroke-linecap="round"
+      stroke-linejoin="round" fill="none"/>
+</svg></div>
+          <div class="mj-titulo t-verde">SUGESTÃO DE PEDIDO</div>
+        </a>
+              <a class="mj-card" href="https://www.jmarysystems.com.br/Encartes/">
+          <div class="mj-arte"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+<rect x="20" y="16" width="46" height="60" rx="4" fill="#eef3f9" stroke="#2b3a4a" stroke-width="3"/>
+<rect x="30" y="24" width="46" height="60" rx="4" fill="#fff" stroke="#2b3a4a" stroke-width="3"/>
+<path d="M40 38h26M40 48h26M40 58h16" stroke="#7d93ae" stroke-width="3" stroke-linecap="round"/>
+<circle cx="70" cy="70" r="12" fill="#ffd93b" stroke="#b48a00" stroke-width="2.5"/>
+<text x="70" y="75" font-family="Arial" font-size="12" font-weight="bold"
+      text-anchor="middle" fill="#8a6a00">%</text>
+</svg></div>
+          <div class="mj-titulo t-comercial">ENCARTES</div>
+        </a>
+        <a class="mj-card" href="https://www.jmarysystems.com.br/Pontos-Extras/">
+          <div class="mj-arte"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+<rect x="20" y="16" width="46" height="60" rx="4" fill="#eef3f9" stroke="#2b3a4a" stroke-width="3"/>
+<rect x="30" y="24" width="46" height="60" rx="4" fill="#fff" stroke="#2b3a4a" stroke-width="3"/>
+<path d="M40 38h26M40 48h26M40 58h16" stroke="#7d93ae" stroke-width="3" stroke-linecap="round"/>
+<circle cx="70" cy="70" r="12" fill="#d9f2e4" stroke="#1f7a4d" stroke-width="2.5"/>
+<path d="M70 64v12M64 70h12" stroke="#1f7a4d" stroke-width="3.5" stroke-linecap="round"/>
+</svg></div>
+          <div class="mj-titulo t-comercial">PONTOS EXTRAS</div>
+        </a>
+        <a class="mj-card" href="https://www.jmarysystems.com.br/Variacao-de-Margens/">
+          <div class="mj-arte"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+<rect x="20" y="16" width="46" height="60" rx="4" fill="#eef3f9" stroke="#2b3a4a" stroke-width="3"/>
+<rect x="30" y="24" width="46" height="60" rx="4" fill="#fff" stroke="#2b3a4a" stroke-width="3"/>
+<path d="M40 38h26M40 48h26M40 58h16" stroke="#7d93ae" stroke-width="3" stroke-linecap="round"/>
+<circle cx="70" cy="70" r="12" fill="#e8f4f6" stroke="#0f7b8a" stroke-width="2.5"/>
+<path d="M64 74v-6M70 74v-10M76 74v-4" stroke="#0f7b8a" stroke-width="3" stroke-linecap="round"/>
+</svg></div>
+          <div class="mj-titulo t-comercial">VARIAÇÃO DE MARGENS</div>
+        </a>
+        <a class="mj-card" href="https://www.jmarysystems.com.br/Variacao-de-Marckup/">
+          <div class="mj-arte"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+<rect x="20" y="16" width="46" height="60" rx="4" fill="#eef3f9" stroke="#2b3a4a" stroke-width="3"/>
+<rect x="30" y="24" width="46" height="60" rx="4" fill="#fff" stroke="#2b3a4a" stroke-width="3"/>
+<path d="M40 38h26M40 48h26M40 58h16" stroke="#7d93ae" stroke-width="3" stroke-linecap="round"/>
+<circle cx="70" cy="70" r="12" fill="#e8f4f6" stroke="#0f7b8a" stroke-width="2.5"/>
+<text x="70" y="75" font-family="Arial" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f7b8a">%</text>
+</svg></div>
+          <div class="mj-titulo t-comercial">VARIAÇÃO DE MARKUP</div>
+        </a>
+        <a class="mj-card" href="https://www.jmarysystems.com.br/Historico-De-Custos-Por-Produto/">
+          <div class="mj-arte"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+<rect x="20" y="16" width="46" height="60" rx="4" fill="#eef3f9" stroke="#2b3a4a" stroke-width="3"/>
+<rect x="30" y="24" width="46" height="60" rx="4" fill="#fff" stroke="#2b3a4a" stroke-width="3"/>
+<path d="M40 38h26M40 48h26M40 58h16" stroke="#7d93ae" stroke-width="3" stroke-linecap="round"/>
+<circle cx="70" cy="70" r="12" fill="#fff4e0" stroke="#b26a00" stroke-width="2.5"/>
+<path d="M70 63v7l5 3" stroke="#b26a00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg></div>
+          <div class="mj-titulo t-comercial">HISTÓRICO DE CUSTOS</div>
+        </a>
+        <a class="mj-card" href="https://www.jmarysystems.com.br/Controle-De-Avarias/">
+          <div class="mj-arte"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+<rect x="18" y="28" width="60" height="48" rx="4" fill="#fff" stroke="#2b3a4a" stroke-width="3"/>
+<path d="M18 42h60M48 28v14" stroke="#2b3a4a" stroke-width="3"/>
+<path d="M38 76l8-14-6-8 10-12" stroke="#c62828" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="72" cy="70" r="12" fill="#fdecec" stroke="#c62828" stroke-width="2.5"/>
+<path d="M72 63v8M72 75v.5" stroke="#c62828" stroke-width="3" stroke-linecap="round"/>
+</svg></div>
+          <div class="mj-titulo t-comercial">CONTROLE DE AVARIAS</div>
+        </a>
+        <a class="mj-card" href="https://www.jmarysystems.com.br/Agendamento/">
+          <div class="mj-arte"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true"><rect x="18" y="24" width="60" height="54" rx="5" fill="#fff" stroke="#2b3a4a" stroke-width="3"/><path d="M18 40h60M34 18v12M62 18v12" stroke="#2b3a4a" stroke-width="3"/><path d="M34 58l10 10 19-19" stroke="#c62828" stroke-width="5" fill="none"/></svg></div>
+          <div class="mj-titulo t-comercial">AGENDAMENTO</div>
+        </a>
+        <a class="mj-card" href="https://www.jmarysystems.com.br/Analise-De-Preco-De-Venda/">
+          <div class="mj-arte"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+<rect x="14" y="20" width="68" height="56" rx="5" fill="#eef3f9" stroke="#2b3a4a" stroke-width="3"/>
+<path d="M26 58l12-14 9 10 7-8 12 12" fill="none" stroke="#2f6fbf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="66" cy="34" r="6" fill="#ffd93b" stroke="#b48a00" stroke-width="2.5"/>
+<text x="48" y="72" font-family="Arial" font-size="12" font-weight="bold" text-anchor="middle" fill="#2b3a4a">R$</text>
+</svg></div>
+          <div class="mj-titulo t-estoque">ANÁLISE DE PREÇO</div>
+        </a>
+        <a class="mj-card" href="https://www.jmarysystems.com.br/Produtos-Sistema/">
+          <div class="mj-arte"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+<path d="M16 32 L48 18 L80 32 L48 46 Z" fill="#e8f4f6" stroke="#0f7b8a" stroke-width="3" stroke-linejoin="round"/>
+<path d="M16 32v32l32 14 32-14V32" fill="#f4fbfc" stroke="#0f7b8a" stroke-width="3" stroke-linejoin="round"/>
+<path d="M48 46v32" stroke="#0f7b8a" stroke-width="3"/>
+<path d="M64 24v10M70 27v10M76 30v10" stroke="#2b3a4a" stroke-width="2.6" stroke-linecap="round"/>
+</svg></div>
+          <div class="mj-titulo t-comercial">PRODUTOS</div>
+        </a>
+        <a class="mj-card" href="https://www.jmarysystems.com.br/Cadastro-De-Produtos/">
+          <div class="mj-arte"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+<path d="M16 32 L48 18 L80 32 L48 46 Z" fill="#e8f4f6" stroke="#0f7b8a" stroke-width="3" stroke-linejoin="round"/>
+<path d="M16 32v32l32 14 32-14V32" fill="#f4fbfc" stroke="#0f7b8a" stroke-width="3" stroke-linejoin="round"/>
+<path d="M48 46v32" stroke="#0f7b8a" stroke-width="3"/>
+<path d="M64 24v10M70 27v10M76 30v10" stroke="#2b3a4a" stroke-width="2.6" stroke-linecap="round"/>
+</svg></div>
+          <div class="mj-titulo t-comercial">CADASTRO DE PRODUTOS</div>
+        </a>
+</div>
+    </section>
+    <section class="mj-secao" data-view="financeiro" data-diagrama="Financeiro" hidden>
+      <div class="mj-cards">
+        <a class="mj-card" href="#contas-pagar" data-ir="fin-pagar">
+          <div class="mj-arte"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+<rect x="12" y="30" width="56" height="32" rx="4" fill="#fdecec" stroke="#c62828" stroke-width="3"/>
+<circle cx="40" cy="46" r="9" fill="#fff" stroke="#c62828" stroke-width="3"/>
+<text x="40" y="51" font-family="Arial" font-size="12" font-weight="bold" fill="#c62828" text-anchor="middle">$</text>
+<path d="M76 24v38M68 54l8 9 8-9" stroke="#c62828" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div>
+          <div class="mj-titulo t-financeiro">CONTAS A PAGAR</div>
+        </a>
+        <a class="mj-card" href="#contas-receber" data-ir="fin-receber">
+          <div class="mj-arte"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+<rect x="12" y="30" width="56" height="32" rx="4" fill="#eaf6ec" stroke="#2e7d32" stroke-width="3"/>
+<circle cx="40" cy="46" r="9" fill="#fff" stroke="#2e7d32" stroke-width="3"/>
+<text x="40" y="51" font-family="Arial" font-size="12" font-weight="bold" fill="#2e7d32" text-anchor="middle">$</text>
+<path d="M76 62V24M68 32l8-9 8 9" stroke="#2e7d32" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div>
+          <div class="mj-titulo t-verde">CONTAS A RECEBER</div>
+        </a>
+        <a class="mj-card" href="#comparativo" data-ir="fin-comparativo">
+          <div class="mj-arte"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+<rect x="18" y="20" width="10" height="34" rx="3" fill="#c62828"/>
+<rect x="38" y="32" width="10" height="22" rx="3" fill="#9aa8b8"/>
+<rect x="58" y="14" width="10" height="40" rx="3" fill="#2e7d32"/>
+<path d="M14 66h68" stroke="#2b3a4a" stroke-width="3" stroke-linecap="round"/>
+<path d="M14 78h68" stroke="#cfd6df" stroke-width="3" stroke-linecap="round"/>
+</svg></div>
+          <div class="mj-titulo t-estoque">A PAGAR x A RECEBER</div>
+        </a>
+        <a class="mj-card" href="https://www.jmarysystems.com.br/Fornecedores/">
+          <div class="mj-arte"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+<rect x="10" y="30" width="44" height="30" rx="3" fill="#e8f4f6" stroke="#0f7b8a" stroke-width="3"/>
+<path d="M54 40h14l10 12v8H54z" fill="#f4fbfc" stroke="#0f7b8a" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="28" cy="66" r="8" fill="#fff" stroke="#0f7b8a" stroke-width="3"/>
+<circle cx="68" cy="66" r="8" fill="#fff" stroke="#0f7b8a" stroke-width="3"/>
+<path d="M20 44h24M20 52h16" stroke="#9fb0c2" stroke-width="3" stroke-linecap="round"/>
+</svg></div>
+          <div class="mj-titulo t-financeiro">FORNECEDORES</div>
+        </a>
+      </div>
+    </section>
+
+    <section class="mj-secao" data-view="contabilidade" data-diagrama="Contabilidade" hidden>
+      <div class="mj-cards">
+        <a class="mj-card" href="https://www.jmarysystems.com.br/NCM/">
+          <div class="mj-arte"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+<rect x="16" y="30" width="64" height="36" rx="4" fill="#eef6f0" stroke="#2e7d32" stroke-width="3"/>
+<path d="M24 38v20M30 38v20M36 38v14M44 38v20M50 38v20M56 38v14M64 38v20M72 38v20"
+      stroke="#2e7d32" stroke-width="2.6" stroke-linecap="round"/>
+</svg></div>
+          <div class="mj-titulo t-verde">NCM</div>
+        </a>
+        <a class="mj-card" href="https://www.jmarysystems.com.br/CEST/">
+          <div class="mj-arte"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+<rect x="16" y="22" width="64" height="52" rx="4" fill="#f5eee6" stroke="#a1651f" stroke-width="3"/>
+<rect x="16" y="22" width="64" height="14" fill="#e8d7c3" stroke="#a1651f" stroke-width="3"/>
+<path d="M26 46h18M26 56h26M26 66h12" stroke="#a1651f" stroke-width="3" stroke-linecap="round"/>
+<circle cx="66" cy="58" r="12" fill="#fff" stroke="#a1651f" stroke-width="3"/>
+<text x="66" y="63" font-family="Arial" font-size="11" font-weight="bold"
+      fill="#a1651f" text-anchor="middle">ST</text>
+</svg></div>
+          <div class="mj-titulo t-familia">CEST</div>
+        </a>
+      </div>
+    </section>
+
+    <section class="mj-secao" data-view="passos" hidden>
+      <div class="mj-passos">
+      <a class="mj-guia mj-guia-link" href="https://www.jmarysystems.com.br/Passo-A-Passo/"
+         target="_blank" rel="noopener">
+        <h3>Passo a Passo de Compras</h3>
+        <p class="sub">Guia completo, com telas e imagens, do processo de compras — abre em nova aba.</p>
+        <span class="mj-abrir">Abrir Passo a Passo</span>
+      </a>
+      <a class="mj-guia mj-guia-link" href="https://www.jmarysystems.com.br/Passo-A-Passo/cadastro-de-promocoes.html"
+         target="_blank" rel="noopener">
+        <h3>Cadastro de promoções</h3>
+        <p class="sub">Guia com telas do cadastro de promoções no CISSPoder e da campanha no Mercafácil — abre em nova aba.</p>
+        <span class="mj-abrir">Cadastro de promoções</span>
+      </a>
+      <a class="mj-guia mj-guia-link" href="https://www.jmarysystems.com.br/temporario/preco-online-cisspoder.html"
+         target="_blank" rel="noopener">
+        <h3>Alteração de Preço Online em Todas as Lojas</h3>
+        <p class="sub">Guia passo a passo para registrar o preço on-line de um produto nas 4 lojas no CISSPoder — abre em nova aba.</p>
+        <span class="mj-abrir">Alteração de Preço Online em Todas as Lojas</span>
+      </a>
+      <div class="mj-guia"><h3>Controle de Validade — lançar produto</h3><p class="sub">Quem tem acesso ao módulo validade cadastra os produtos próximos do vencimento.</p><div class="mj-passo"><div class="mj-passo-num">1</div><div class="mj-passo-txt">Abra <b>Operacional → Controle de Validade</b> e entre com CPF/CNPJ e senha.</div></div><div class="mj-passo"><div class="mj-passo-num">2</div><div class="mj-passo-txt">No menu lateral, clique em <b>Lançar produto</b>.</div></div><div class="mj-passo"><div class="mj-passo-num">3</div><div class="mj-passo-txt">Escolha o <b>estabelecimento</b> (a loja fica gravada para os próximos lançamentos).</div></div><div class="mj-passo"><div class="mj-passo-num">4</div><div class="mj-passo-txt">Bipe ou digite o <b>EAN</b> (ou o SKU) e clique em <b>Buscar produto</b>.</div></div><div class="mj-passo"><div class="mj-passo-num">5</div><div class="mj-passo-txt">Se o produto não existir, o sistema avisa — cadastre antes em <b>Produtos</b>.</div></div><div class="mj-passo"><div class="mj-passo-num">6</div><div class="mj-passo-txt">Informe a <b>quantidade</b> e a <b>data de vencimento</b>.</div></div><div class="mj-passo"><div class="mj-passo-num">7</div><div class="mj-passo-txt">Confira os dados e clique em <b>Adicionar</b>. O campo do EAN é limpo para o próximo item.</div></div><div class="mj-passo"><div class="mj-passo-num">8</div><div class="mj-passo-txt">Para conferir tudo, use <b>Produtos no controle</b> — com filtros por loja, categoria, situação e o botão <b>Imprimir</b>.</div></div></div>
+      <div class="mj-guia"><h3>Retorno Comercial de Validade — responder</h3><p class="sub">O comercial responde somente os itens que ainda estão sem retorno.</p><div class="mj-passo"><div class="mj-passo-num">1</div><div class="mj-passo-txt">Abra <b>Operacional → Retorno Comercial de Validade</b>.</div></div><div class="mj-passo"><div class="mj-passo-num">2</div><div class="mj-passo-txt">Clique em <b>Retorno comercial</b> no menu lateral.</div></div><div class="mj-passo"><div class="mj-passo-num">3</div><div class="mj-passo-txt">A lista mostra <b>apenas os itens sem retorno</b>.</div></div><div class="mj-passo"><div class="mj-passo-num">4</div><div class="mj-passo-txt">Localize o produto pelos filtros de loja, categoria ou pela busca (EAN, SKU ou descrição).</div></div><div class="mj-passo"><div class="mj-passo-num">5</div><div class="mj-passo-txt">Clique em <b>Responder</b> e confira os dados do produto e da sinalização.</div></div><div class="mj-passo"><div class="mj-passo-num">6</div><div class="mj-passo-txt">Escreva o <b>Retorno do comercial</b> (ex.: será trocado, devolvido, promovido).</div></div><div class="mj-passo"><div class="mj-passo-num">7</div><div class="mj-passo-txt">Clique em <b>Responder</b>. O item sai da lista e o Controle de Validade passa a mostrar o texto, a data e quem respondeu.</div></div></div>
+      <div class="mj-guia"><h3>Sugestão de Pedido — da planilha ao pedido</h3><p class="sub">Transforma a planilha de ressuprimento em pedido por fornecedor.</p><div class="mj-passo"><div class="mj-passo-num">1</div><div class="mj-passo-txt">Em <b>Comercial → Sugestão de Pedido</b>, abra <b>Listas</b> e clique em <b>Importar lista</b>.</div></div><div class="mj-passo"><div class="mj-passo-num">2</div><div class="mj-passo-txt">Escolha o arquivo (aba <b>RELATORIO</b>), dê um nome e marque a criação dos cadastros que faltarem.</div></div><div class="mj-passo"><div class="mj-passo-num">3</div><div class="mj-passo-txt">Volte em <b>Sugestão de Pedido</b> e clique em <b>Nova sugestão</b>: escolha a lista base e o nome.</div></div><div class="mj-passo"><div class="mj-passo-num">4</div><div class="mj-passo-txt">Na sugestão, ajuste quantidades, estoque de segurança e modo de cálculo.</div></div><div class="mj-passo"><div class="mj-passo-num">5</div><div class="mj-passo-txt">Clique em <b>Gerar pedido sugerido</b> — só aí o pedido é criado.</div></div><div class="mj-passo"><div class="mj-passo-num">6</div><div class="mj-passo-txt">Em <b>Pedidos Sugeridos</b>, use <b>Imprimir</b> para gerar o documento do fornecedor (com CNPJ).</div></div><div class="mj-passo"><div class="mj-passo-num">7</div><div class="mj-passo-txt">O envio por <b>WhatsApp</b> ou <b>e-mail</b> usa o contato do fornecedor.</div></div></div>
+      <div class="mj-guia"><h3>Armazenados e Não Expostos</h3><p class="sub">Conferência do que está no depósito por loja.</p><div class="mj-passo"><div class="mj-passo-num">1</div><div class="mj-passo-txt">Abra <b>Operacional → Armazenados e Não Expostos</b>.</div></div><div class="mj-passo"><div class="mj-passo-num">2</div><div class="mj-passo-txt">Escolha a operação e depois o <b>estabelecimento</b>.</div></div><div class="mj-passo"><div class="mj-passo-num">3</div><div class="mj-passo-txt">Cole os códigos em <b>Armazenados e Não Expostos</b> e em <b>Listagem Total Auditada</b> (um EAN ou SKU por linha).</div></div><div class="mj-passo"><div class="mj-passo-num">4</div><div class="mj-passo-txt">Clique em <b>Verificar</b> para ver o que não está cadastrado.</div></div><div class="mj-passo"><div class="mj-passo-num">5</div><div class="mj-passo-txt">Clique em <b>Enviar</b> para gravar a conferência.</div></div></div>
+      <div class="mj-guia"><h3>Cadastros e permissões</h3><p class="sub">Base para todos os sistemas.</p><div class="mj-passo"><div class="mj-passo-num">1</div><div class="mj-passo-txt">Cadastre produtos em <b>Estoque → Produtos</b> (aba <b>QTD Segurança</b> e aba <b>Medidas</b>).</div></div><div class="mj-passo"><div class="mj-passo-num">2</div><div class="mj-passo-txt">Ligue produtos aos fornecedores em <b>Comercial → Prod. por fornecedor</b>.</div></div><div class="mj-passo"><div class="mj-passo-num">3</div><div class="mj-passo-txt">Libere o acesso em <b>Configurações → Controle de Acesso</b>, marcando os módulos de cada usuário.</div></div><div class="mj-passo"><div class="mj-passo-num">4</div><div class="mj-passo-txt">Sem permissão no módulo, as telas aparecem bloqueadas.</div></div></div>
+      </div>
+    </section>
+
+    <section class="mj-secao" data-view="usuarios" data-diagrama="Configurações" hidden>
+      <div class="mj-cards">
+        <a class="mj-card" href="https://www.jmarysystems.com.br/Usuarios/">
+          <div class="mj-arte"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+<circle cx="48" cy="32" r="13" fill="#eef3f9" stroke="#2b3a4a" stroke-width="3"/>
+<path d="M24 74c0-13 11-22 24-22s24 9 24 22" fill="#eef3f9" stroke="#2b3a4a" stroke-width="3" stroke-linecap="round"/>
+</svg></div>
+          <div class="mj-titulo t-estoque">USUÁRIOS</div>
+        </a>
+        <a class="mj-card" href="https://www.jmarysystems.com.br/Controle-de-Acesso/">
+          <div class="mj-arte"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+<path d="M48 12l26 9v22c0 16-11 27-26 33-15-6-26-17-26-33V21z"
+      fill="#f2ecfa" stroke="#6a4c93" stroke-width="3" stroke-linejoin="round"/>
+<rect x="38" y="44" width="20" height="16" rx="3" fill="#fff" stroke="#6a4c93" stroke-width="3"/>
+<path d="M42 44v-5a6 6 0 0 1 12 0v5" fill="none" stroke="#6a4c93" stroke-width="3"/>
+</svg></div>
+          <div class="mj-titulo t-sub">CONTROLE DE ACESSO</div>
+        </a>
+        <a class="mj-card" href="https://www.jmarysystems.com.br/Estabelecimentos/">
+          <div class="mj-arte"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+<rect x="20" y="30" width="56" height="44" rx="3" fill="#e8f4f6" stroke="#0f7b8a" stroke-width="3"/>
+<path d="M16 30l6-12h52l6 12z" fill="#f4fbfc" stroke="#0f7b8a" stroke-width="3" stroke-linejoin="round"/>
+<rect x="40" y="50" width="16" height="24" fill="#fff" stroke="#0f7b8a" stroke-width="3"/>
+<rect x="28" y="40" width="9" height="9" fill="#fff" stroke="#0f7b8a" stroke-width="2.5"/>
+<rect x="59" y="40" width="9" height="9" fill="#fff" stroke="#0f7b8a" stroke-width="2.5"/>
+</svg></div>
+          <div class="mj-titulo t-comercial">ESTABELECIMENTOS</div>
+        </a>
+      </div>
+    </section>
+
+    <section class="mj-secao" data-view="fin-pagar" hidden><p class="mj-aviso">Contas a Pagar — em construção.</p></section>
+    <section class="mj-secao" data-view="fin-receber" hidden><p class="mj-aviso">Contas a Receber — em construção.</p></section>
+    <section class="mj-secao" data-view="fin-comparativo" hidden><p class="mj-aviso">Contas a Pagar x Contas a Receber — em construção.</p></section>
+    <section class="mj-secao" data-view="usu-lista" hidden><p class="mj-aviso">Usuários — em construção.</p></section>
+    <section class="mj-secao" data-view="usu-acesso" hidden><p class="mj-aviso">Controle de Acesso — em construção.</p></section>
+    <section class="mj-secao" data-view="usu-estab" hidden><p class="mj-aviso">Estabelecimentos — em construção.</p></section>
+    <section class="mj-secao" data-view="fiscal" data-diagrama="Fiscal" hidden>
+      <div class="mj-cards">
+        <a class="mj-card" href="#fiscal-entrada" data-ir="fiscal-entrada">
+          <div class="mj-arte"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+<rect x="30" y="14" width="42" height="58" rx="4" fill="#eef7f1" stroke="#2e7d32" stroke-width="3"/>
+<path d="M40 28h22M40 38h22M40 48h14" stroke="#9fb8c2" stroke-width="3" stroke-linecap="round"/>
+<path d="M74 50H52M60 42l-9 8 9 8" stroke="#2e7d32" stroke-width="4" fill="none"
+      stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div>
+          <div class="mj-titulo t-verde">ENTRADA DE NOTA FISCAL</div>
+        </a>
+        <a class="mj-card" href="#fiscal-saida" data-ir="fiscal-saida">
+          <div class="mj-arte"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+<rect x="24" y="14" width="42" height="58" rx="4" fill="#fdeeee" stroke="#c62828" stroke-width="3"/>
+<path d="M34 28h22M34 38h22M34 48h14" stroke="#c3a0a0" stroke-width="3" stroke-linecap="round"/>
+<path d="M22 50h22M36 42l9 8-9 8" stroke="#c62828" stroke-width="4" fill="none"
+      stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div>
+          <div class="mj-titulo t-financeiro">SAÍDA DE NOTA FISCAL</div>
+        </a>
+        <a class="mj-card" href="https://www.jmarysystems.com.br/Baixar-XML/">
+          <div class="mj-arte"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+<rect x="18" y="12" width="48" height="62" rx="5" fill="#eef3f9" stroke="#2b3a4a" stroke-width="3"/>
+<path d="M30 30h24M30 42h24M30 54h16" stroke="#9fb3cc" stroke-width="3" stroke-linecap="round"/>
+<circle cx="68" cy="66" r="16" fill="#fff" stroke="#1f7a4d" stroke-width="3"/>
+<path d="M68 56v14m0 0l-6-6m6 6l6-6" stroke="#1f7a4d" stroke-width="3"
+      stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div>
+          <div class="mj-titulo t-verde">RADAR XML</div>
+        </a>
+      </div>
+    </section>
+
+    <section class="mj-secao" data-view="fiscal-entrada" hidden>
+      <p class="mj-aviso">Entrada de Nota Fiscal — em construção.</p></section>
+    <section class="mj-secao" data-view="fiscal-saida" hidden>
+      <p class="mj-aviso">Saída de Nota Fiscal — em construção.</p></section>
   </main>
+</div>
 
-  <div id="workspace" class="workspace" hidden role="dialog" aria-modal="true" aria-labelledby="ws-title">
-    <div class="ws-bar">
-      <button id="ws-fechar" class="jm-btn" type="button">← Voltar ao menu</button>
-      <strong id="ws-title">Sistema</strong>
-      <a id="ws-externo" class="jm-btn" href="#" target="_blank" rel="noopener noreferrer">Nova aba ↗</a>
-    </div>
-    <iframe id="ws-frame" title="Módulo aberto no portal" sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-downloads"></iframe>
-  </div>
+<script>
+(function () {
+  var APPS = {
+    arm: 'https://www.jmarysystems.com.br/Armazenados-E-Nao-Expostos/',
+    cota: 'https://www.jmarysystems.com.br/Cota-Certa/'
+  };
+  var secoes = document.querySelectorAll('[data-view]');
+  var itens = document.querySelectorAll('.mj-item');
+  var frame = document.getElementById('frame-app');
+  var aberto = '';
 
-  <footer class="portal-footer">
-    <div class="footer-inner">
-      <span>© <span id="ano">2026</span> <strong>JMarySystems</strong> — Gestão inteligente de estoque, preços e compras.</span>
-      <span>
-        <a href="https://www.jmarysystems.com.br/">Início</a> ·
-        <a href="https://www.jmarysystems.com.br/Passo-A-Passo/">Passo a Passo</a> ·
-        <a href="https://wa.me/5585981931133" target="_blank" rel="noopener noreferrer">WhatsApp: (85) 98193-1133</a>
-      </span>
-    </div>
-  </footer>
-
-  <script>
-  (function () {
-    'use strict';
-
-    var BASE = 'https://www.jmarysystems.com.br';
-    var MODULOS = [
-      // Comercial & Precos
-      { id: 'analise-preco', nome: 'Análise de Preço', cat: 'Comercial & Preços', cls: 'c-com', ico: 'R$', desc: 'Notas de alteração de preço, margens, custos e comparação entre lojas.', url: BASE + '/Analise-De-Preco-De-Venda/' },
-      { id: 'encartes', nome: 'Encartes', cat: 'Comercial & Preços', cls: 'c-com', ico: '%', desc: 'Montagem, acompanhamento e publicação de encartes promocionais.', url: BASE + '/Encartes/' },
-      { id: 'var-markup', nome: 'Variação de Markup', cat: 'Comercial & Preços', cls: 'c-com', ico: '↗', desc: 'Monitoramento de variações de markup por família e categoria.', url: BASE + '/Variacao-de-Marckup/' },
-      { id: 'var-margens', nome: 'Variação de Margens', cat: 'Comercial & Preços', cls: 'c-com', ico: 'Δ', desc: 'Análise de alterações de margem por produto, família e subcategoria.', url: BASE + '/Variacao-de-Margens/' },
-      { id: 'pontos-extras', nome: 'Pontos Extras', cat: 'Comercial & Preços', cls: 'c-com', ico: '★', desc: 'Controle de exposições e pontos extras contratados em loja.', url: BASE + '/Pontos-Extras/' },
-      { id: 'hist-custos', nome: 'Histórico de Custos', cat: 'Comercial & Preços', cls: 'c-com', ico: '◷', desc: 'Evolução de custos de entrada e comparação por produto.', url: BASE + '/Historico-De-Custos-Por-Produto/' },
-
-      // Compras & Cotacoes
-      { id: 'cota-certa', nome: 'Cota-Certa (Cotação)', cat: 'Compras & Cotações', cls: '', ico: '⇄', desc: 'Cotações com fornecedores, aprovação e envio de links externos.', url: BASE + '/Cota-Certa/' },
-      { id: 'sugestao-pedido', nome: 'Sugestão de Pedido', cat: 'Compras & Cotações', cls: '', ico: '✦', desc: 'Da planilha ao pedido sugerido considerando giro e estoque.', url: BASE + '/Sugestao-De-Pedido/' },
-      { id: 'pedido-compra', nome: 'Pedido de Compra', cat: 'Compras & Cotações', cls: '', ico: '▣', desc: 'Emissão, consulta e acompanhamento dos pedidos de compra.', url: BASE + '/Pedido-Para-Compra/' },
-      { id: 'pedido-transf', nome: 'Pedido de Transferência', cat: 'Compras & Cotações', cls: '', ico: '⇆', desc: 'Transferências de mercadorias entre lojas e depósito.', url: BASE + '/Pedido-De-Transferencia/' },
-      { id: 'agendamento', nome: 'Agendamento', cat: 'Compras & Cotações', cls: '', ico: '◫', desc: 'Programação de entregas e recebimentos por fornecedor.', url: BASE + '/Agendamento/' },
-
-      // Estoque & Validade
-      { id: 'prod-estab', nome: 'Produtos por Estabelecimento', cat: 'Estoque & Validade', cls: 'c-est', ico: '⊞', desc: 'Estoque, preço on-line/off-line, ruptura, giro e vendas mensais por loja.', url: BASE + '/Produtos-Por-Estabelecimento/' },
-      { id: 'armazenados', nome: 'Armazenados e Não Expostos', cat: 'Estoque & Validade', cls: 'c-est', ico: '◰', desc: 'Auditorias de depósito para evitar ruptura com estoque parado.', url: BASE + '/Armazenados-E-Nao-Expostos/' },
-      { id: 'controle-validade', nome: 'Controle de Validade', cat: 'Estoque & Validade', cls: 'c-est', ico: '◴', desc: 'Lançamento e acompanhamento de produtos próximos ao vencimento.', url: BASE + '/Controle-De-Validade/' },
-      { id: 'retorno-validade', nome: 'Retorno Comercial de Validade', cat: 'Estoque & Validade', cls: 'c-est', ico: '↩', desc: 'Respostas comerciais, trocas e negociações de vencimentos.', url: BASE + '/Retorno-Comercial-De-Validade/' },
-      { id: 'controle-avarias', nome: 'Controle de Avarias', cat: 'Estoque & Validade', cls: 'c-est', ico: '!', desc: 'Registro e acompanhamento de avarias por SKU e fornecedor.', url: BASE + '/Controle-De-Avarias/' },
-
-      // Fiscal & XML
-      { id: 'baixar-xml', nome: 'Radar XML', cat: 'Fiscal & XML', cls: 'c-fis', ico: 'XML', desc: 'Download, manifestação e controle de notas fiscais (DF-e / SEFAZ).', url: BASE + '/Baixar-XML/' },
-      { id: 'ncm', nome: 'NCM', cat: 'Fiscal & XML', cls: 'c-fis', ico: '#', desc: 'Consulta e manutenção da tabela fiscal de códigos NCM.', url: BASE + '/NCM/' },
-      { id: 'cest', nome: 'ST / CEST', cat: 'Fiscal & XML', cls: 'c-fis', ico: 'ST', desc: 'Tabela de códigos CEST e substituição tributária.', url: BASE + '/CEST/' },
-
-      // Cadastros & Acesso
-      { id: 'produtos', nome: 'Produtos', cat: 'Cadastros & Acesso', cls: 'c-cad', ico: '⬡', desc: 'Catálogo principal de produtos, EANs e vínculos cadastrais.', url: BASE + '/Produtos-Sistema/' },
-      { id: 'cadastro-produtos', nome: 'Cadastro de Produtos', cat: 'Cadastros & Acesso', cls: 'c-cad', ico: '+', desc: 'Inclusão e revisão detalhada do cadastro de produtos e EANs.', url: BASE + '/Cadastro-De-Produtos/' },
-      { id: 'prod-fornec', nome: 'Produtos por Fornecedores', cat: 'Cadastros & Acesso', cls: 'c-cad', ico: '⛓', desc: 'Relacionamento entre produtos, códigos e fornecedores.', url: BASE + '/Produtos-Por-Fornecedores/' },
-      { id: 'fornecedores', nome: 'Fornecedores', cat: 'Cadastros & Acesso', cls: 'c-cad', ico: '◎', desc: 'Cadastro e contatos comerciais dos fornecedores.', url: BASE + '/Fornecedores/' },
-      { id: 'estabelecimentos', nome: 'Estabelecimentos', cat: 'Cadastros & Acesso', cls: 'c-cad', ico: '⌂', desc: 'Cadastro de lojas, CNPJ e configurações fiscais/certificado.', url: BASE + '/Estabelecimentos/' },
-      { id: 'marcas', nome: 'Marcas', cat: 'Cadastros & Acesso', cls: 'c-cad', ico: '®', desc: 'Cadastro e padronização de marcas.', url: BASE + '/Marca/' },
-      { id: 'familias', nome: 'Famílias', cat: 'Cadastros & Acesso', cls: 'c-cad', ico: '◈', desc: 'Organização de famílias de produtos.', url: BASE + '/Familias/' },
-      { id: 'categorias', nome: 'Categorias', cat: 'Cadastros & Acesso', cls: 'c-cad', ico: '≡', desc: 'Estrutura mercadológica de categorias.', url: BASE + '/Categorias/' },
-      { id: 'subcategorias', nome: 'Subcategorias', cat: 'Cadastros & Acesso', cls: 'c-cad', ico: '⋮', desc: 'Estrutura mercadológica de subcategorias.', url: BASE + '/Subcategorias/' },
-      { id: 'usuarios', nome: 'Usuários', cat: 'Cadastros & Acesso', cls: 'c-cad', ico: '☻', desc: 'Gestão de usuários, perfis e acesso aos sistemas.', url: BASE + '/Usuarios/' },
-      { id: 'controle-acesso', nome: 'Controle de Acesso', cat: 'Cadastros & Acesso', cls: 'c-cad', ico: '⛨', desc: 'Matriz de permissões por módulo e ação (RLS).', url: BASE + '/Controle-de-Acesso/' },
-
-      // BI & Guias
-      { id: 'power-bi', nome: 'Power BI', cat: 'BI & Guias', cls: '', ico: '▦', desc: 'Painéis executivos e relatórios gerenciais incorporados.', url: BASE + '/Power-BI/' },
-      { id: 'guia-compras', nome: 'Passo a Passo de Compras', cat: 'BI & Guias', cls: '', ico: 'i', desc: 'Guia completo, com telas e imagens, do processo de compras.', url: BASE + '/Passo-A-Passo/', guia: true },
-      { id: 'guia-promocoes', nome: 'Cadastro de Promoções', cat: 'BI & Guias', cls: '', ico: 'i', desc: 'Guia com telas do cadastro de promoções no CISSPoder.', url: BASE + '/Passo-A-Passo/cadastro-de-promocoes.html', guia: true },
-      { id: 'guia-preco-online', nome: 'Alteração de Preço Online', cat: 'BI & Guias', cls: '', ico: 'i', desc: 'Guia passo a passo para registrar alteração de preço em todas as lojas.', url: BASE + '/temporario/preco-online-cisspoder.html', guia: true, tag: 'Temporário' }
-    ];
-
-    var STORAGE_FAVS = 'jm_portal_favs_v1';
-    var STORAGE_RECENT = 'jm_portal_recent_v1';
-    var STORAGE_THEME = 'jm_theme';
-
-    function lerJSON(k, fb) {
-      try { return JSON.parse(localStorage.getItem(k) || 'null') || fb; } catch (e) { return fb; }
+  function abrir(nome) {
+    for (var i = 0; i < secoes.length; i++) {
+      secoes[i].hidden = secoes[i].getAttribute('data-view') !== nome;
     }
-    function salvarJSON(k, v) {
-      try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
+  }
+
+  function abrirApp(app, rota) {
+    abrir('app');
+    var chave = app + ':' + rota;
+    if (aberto !== chave) {
+      aberto = chave;
+      frame.src = APPS[app] + '#/' + rota;
     }
+  }
 
-    var favs = lerJSON(STORAGE_FAVS, []);
-    var recentes = lerJSON(STORAGE_RECENT, []);
-    var catAtiva = 'Todos';
-    var termo = '';
+  frame.addEventListener('load', function () {
+    try {
+      var doc = frame.contentDocument;
+      if (!doc || doc.getElementById('mj-embed')) return;
+      var st = doc.createElement('style');
+      st.id = 'mj-embed';
+      st.textContent = '.sidebar{display:none!important}.conteudo{width:100%}.topbar{padding:14px 22px}';
+      doc.head.appendChild(st);
+    } catch (e) { /* origem diferente: mantém como está */ }
+  });
 
-    var elBusca = document.getElementById('busca');
-    var elCats = document.getElementById('cats-nav');
-    var elGrid = document.getElementById('grid');
-    var elVazio = document.getElementById('vazio');
-    var elTitulo = document.getElementById('titulo-grid');
-    var elContagem = document.getElementById('contagem-visivel');
-    var elRecWrap = document.getElementById('recentes-wrap');
-    var elRecList = document.getElementById('recentes-list');
-
-    var elWs = document.getElementById('workspace');
-    var elWsTitle = document.getElementById('ws-title');
-    var elWsExt = document.getElementById('ws-externo');
-    var elWsFrame = document.getElementById('ws-frame');
-
-    document.getElementById('ano').textContent = new Date().getFullYear();
-
-    // Tema claro/escuro
-    var temaSalvo = null;
-    try { temaSalvo = localStorage.getItem(STORAGE_THEME); } catch (e) {}
-    if (temaSalvo === 'dark' || temaSalvo === 'light') {
-      document.documentElement.setAttribute('data-theme', temaSalvo);
-    }
-    document.getElementById('tema-btn').addEventListener('click', function () {
-      var atual = document.documentElement.getAttribute('data-theme');
-      var prefDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      var proximo = atual ? (atual === 'dark' ? 'light' : 'dark') : (prefDark ? 'light' : 'dark');
-      document.documentElement.setAttribute('data-theme', proximo);
-      try { localStorage.setItem(STORAGE_THEME, proximo); } catch (e) {}
+  var alvos = document.querySelectorAll('[data-ir]');
+  for (var i = 0; i < alvos.length; i++) {
+    alvos[i].addEventListener('click', function (ev) {
+      ev.preventDefault();
+      var alvo = this.getAttribute('data-ir');
+      abrir(alvo);
+      for (var j = 0; j < itens.length; j++) {
+        itens[j].classList.toggle('ativo', itens[j].getAttribute('data-ir') === alvo);
+      }
     });
+  }
 
-    function esc(s) {
-      return String(s || '').replace(/[&<>"']/g, function (c) {
-        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  var apps = document.querySelectorAll('[data-app]');
+  for (var k = 0; k < apps.length; k++) {
+    apps[k].addEventListener('click', function (ev) {
+      ev.preventDefault();
+      abrirApp(this.getAttribute('data-app'), this.getAttribute('data-rota'));
+    });
+  }
+})();
+</script>
+<script>
+/* Diagrama de pastas do Menu JMary: renderiza as pastas a partir dos cartoes
+   da secao (titulo, href e data-ir). A pasta central leva o nome da secao
+   (atributo data-diagrama); as satelites abrem o projeto do cartao. */
+(function(){
+  var REDUZIR = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var ANEL = window.matchMedia ? window.matchMedia('(min-width: 861px)') : null;
+
+  function esc(s){
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  /* Posicoes das pastas numa elipse ao redor do centro. Primeiro satelite no
+     topo (-90 graus), demais no sentido horario. rx limitado para a pasta nao
+     sair da borda; ry cresce com o numero de pastas. */
+  function layout(n, w){
+    var ry = n <= 3 ? 150 : (n <= 5 ? 180 : 205);
+    var rx = Math.min(0.44*w, 440, w/2 - 95);
+    var h = 2*ry + 170;
+    var cx = w/2, cy = h/2, pts = [];
+    for (var i=0;i<n;i++){
+      var a = (-90 + i*360/n) * Math.PI/180;
+      pts.push({x: cx + rx*Math.cos(a), y: cy + ry*Math.sin(a)});
+    }
+    return {cx:cx, cy:cy, rx:rx, ry:ry, h:h, pts:pts};
+  }
+
+  function irPara(alvo){
+    var secoes = document.querySelectorAll('[data-view]');
+    for (var i=0;i<secoes.length;i++) secoes[i].hidden = secoes[i].getAttribute('data-view') !== alvo;
+    var itens = document.querySelectorAll('.mj-item');
+    for (var j=0;j<itens.length;j++) itens[j].classList.toggle('ativo', itens[j].getAttribute('data-ir') === alvo);
+    mostrarDiagrama(alvo);
+  }
+
+  function mostrarDiagrama(nome, abaNome){
+    var velho = document.querySelector('.mj-diagrama');
+    if (velho) velho.remove();
+    var secao = document.querySelector('[data-view="'+nome+'"]');
+    if (!secao || !secao.hasAttribute('data-diagrama')) return;
+    var cartoes = secao.querySelectorAll('.mj-card');
+    if (nome === 'comercial'){
+      if (!abaNome){
+        var abaAtiva = secao.querySelector('[data-aba].ativa');
+        abaNome = abaAtiva ? abaAtiva.getAttribute('data-aba') : 'base';
+      }
+      var compras = {'COTAÇÃO':1,'SUGESTÃO DE PEDIDO':1,'PEDIDO DE TRANSFERÊNCIA':1,'PEDIDO DE COMPRA':1};
+      var vendas = {'HISTÓRICO DE CUSTOS':1,'VARIAÇÃO DE MARKUP':1,'VARIAÇÃO DE MARGENS':1,'ANÁLISE DE PREÇO':1};
+      var negociacoes = {'PONTOS EXTRAS':1};
+      var marketing = {'ENCARTES':1};
+      var cadastroProdutos = {'PRODUTOS':1,'CADASTRO DE PRODUTOS':1};
+      var filtrados = [];
+      for (var k=0;k<cartoes.length;k++){
+        var titulo = cartoes[k].querySelector('.mj-titulo');
+        var nomeTitulo = titulo ? titulo.textContent.trim() : '';
+        var ehCompras = !!compras[nomeTitulo];
+        var ehVendas = !!vendas[nomeTitulo];
+        var ehNegociacoes = !!negociacoes[nomeTitulo];
+        var ehMarketing = !!marketing[nomeTitulo];
+        var ehCadastroProdutos = !!cadastroProdutos[nomeTitulo];
+        var mostrar = abaNome === 'compras' ? ehCompras
+          : abaNome === 'vendas' ? ehVendas
+          : abaNome === 'negociacoes' ? ehNegociacoes
+          : abaNome === 'marketing' ? ehMarketing
+          : abaNome === 'cadastro-produtos' ? ehCadastroProdutos
+          : (!ehCompras && !ehVendas && !ehNegociacoes && !ehMarketing && !ehCadastroProdutos);
+        if (mostrar) filtrados.push(cartoes[k]);
+      }
+      cartoes = filtrados;
+      var paineis = secao.querySelectorAll('[data-painel]');
+      for (var q=0;q<paineis.length;q++) paineis[q].hidden = paineis[q].getAttribute('data-painel') !== abaNome;
+    }
+    if (!cartoes.length) return;
+    var diag = document.createElement('div');
+    diag.className = 'mj-diagrama';
+    var destino = (nome === 'comercial' ? secao.querySelector('[data-painel="'+abaNome+'"]') : null) || secao.querySelector('[data-painel="base"]') || secao;
+    destino.appendChild(diag);
+    var svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('class','mj-setas');
+    svg.setAttribute('aria-hidden','true');
+    svg.innerHTML = '<defs><marker id="mj-seta-ponta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa8b8"/></marker></defs>';
+    diag.appendChild(svg);
+    var centro = document.createElement('div');
+    centro.className = 'mj-pasta mj-pasta-central mj-pasta--entra';
+    var nomesCentro = {compras:'Compras', vendas:'Precificação', negociacoes:'Negociações', marketing:'Marketing', 'cadastro-produtos':'Cadastro Produtos'};
+    centro.innerHTML = '<span class="mj-pasta-aba"></span><span class="mj-pasta-faixa">'+esc(nome === 'comercial' && nomesCentro[abaNome] ? nomesCentro[abaNome] : secao.getAttribute('data-diagrama'))+'</span>';
+    diag.appendChild(centro);
+    var pastas = [];
+    for (var i=0;i<cartoes.length;i++){
+      var c = cartoes[i];
+      var t = c.querySelector('.mj-titulo');
+      var a = document.createElement('a');
+      a.className = 'mj-pasta mj-pasta--entra';
+      a.href = c.getAttribute('href') || '#';
+      var ir = c.getAttribute('data-ir');
+      if (ir){
+        a.setAttribute('data-pasta-ir', ir);
+        a.addEventListener('click', function(ev){
+          ev.preventDefault();
+          irPara(this.getAttribute('data-pasta-ir'));
+        });
+      }
+      a.innerHTML = '<span class="mj-pasta-aba"></span><span class="mj-pasta-faixa">'+esc(t ? t.textContent.trim() : '')+'</span>';
+      diag.appendChild(a);
+      pastas.push(a);
+    }
+    posicionar(diag, centro, pastas, svg, true);
+  }
+
+  function posicionar(diag, centro, pastas, svg, animar){
+    var anel = ANEL ? ANEL.matches : true;
+    var w = diag.clientWidth;
+    if (!anel || !w){
+      diag.style.height = '';
+      diag.classList.remove('mj-diagrama--compacto');
+      centro.style.left = ''; centro.style.top = '';
+      centro.classList.remove('mj-pasta--entra');
+      for (var i=0;i<pastas.length;i++){
+        pastas[i].style.left = ''; pastas[i].style.top = '';
+        pastas[i].style.opacity = ''; pastas[i].style.transitionDelay = '';
+        pastas[i].classList.remove('mj-pasta--entra');
+      }
+      diag.classList.add('mj-diagrama--animado');
+      return;
+    }
+    var lay = layout(pastas.length, w);
+    diag.style.height = lay.h + 'px';
+    diag.classList.toggle('mj-diagrama--compacto', w < 720);
+    svg.setAttribute('width', w);
+    svg.setAttribute('height', lay.h);
+    svg.setAttribute('viewBox', '0 0 ' + w + ' ' + lay.h);
+    centro.style.left = lay.cx + 'px';
+    centro.style.top = lay.cy + 'px';
+    var velhas = svg.querySelectorAll('line');
+    for (var k=0;k<velhas.length;k++) velhas[k].remove();
+    /* A seta vai da borda da pasta central ate a borda da satelite: a folga
+       de cada ponta e a distancia do centro a borda do retangulo naquela
+       direcao, para a ponta ficar visivel e encostada na pasta. */
+    var compacto = w < 720;
+    var chw = compacto ? 160 : 200, chh = compacto ? 110 : 128;
+    var swh = compacto ? 112 : 150, shh = compacto ? 96 : 104;
+    function borda(hw, hh, ux, uy){
+      var dx = Math.abs(ux) < 1e-6 ? Infinity : hw/Math.abs(ux);
+      var dy = Math.abs(uy) < 1e-6 ? Infinity : hh/Math.abs(uy);
+      return Math.min(dx, dy);
+    }
+    for (var j=0;j<lay.pts.length;j++){
+      var pt = lay.pts[j];
+      var dx = pt.x - lay.cx, dy = pt.y - lay.cy;
+      var d = Math.sqrt(dx*dx + dy*dy) || 1;
+      var ux = dx/d, uy = dy/d;
+      var e1 = borda(chw/2, chh/2, ux, uy) - 2;
+      var e2 = borda(swh/2, shh/2, ux, uy) + 6;
+      var ln = document.createElementNS('http://www.w3.org/2000/svg','line');
+      ln.setAttribute('x1', (lay.cx + ux*e1).toFixed(1));
+      ln.setAttribute('y1', (lay.cy + uy*e1).toFixed(1));
+      ln.setAttribute('x2', (pt.x - ux*e2).toFixed(1));
+      ln.setAttribute('y2', (pt.y - uy*e2).toFixed(1));
+      ln.setAttribute('class', 'mj-seta');
+      ln.setAttribute('pathLength', '1');
+      ln.setAttribute('marker-end', 'url(#mj-seta-ponta)');
+      if (/\/Agendamento\//.test(pastas[j].getAttribute('href')||'')) ln.style.stroke = '#c62828';
+      if (animar && !REDUZIR) ln.style.transitionDelay = (pastas.length*70 + 250 + j*60) + 'ms';
+      svg.appendChild(ln);
+    }
+    var entrar = animar && !REDUZIR;
+    for (var m=0;m<pastas.length;m++){
+      var p = pastas[m], q = lay.pts[m];
+      if (entrar){
+        p.style.left = lay.cx + 'px';
+        p.style.top = lay.cy + 'px';
+        p.style.transitionDelay = (m*70) + 'ms';
+      } else {
+        p.style.transitionDelay = '';
+        p.classList.remove('mj-pasta--entra');
+        p.style.left = q.x + 'px';
+        p.style.top = q.y + 'px';
+      }
+    }
+    if (entrar){
+      requestAnimationFrame(function(){
+        requestAnimationFrame(function(){
+          for (var m=0;m<pastas.length;m++){
+            var p = pastas[m], q = lay.pts[m];
+            p.style.left = q.x + 'px';
+            p.style.top = q.y + 'px';
+            p.classList.remove('mj-pasta--entra');
+          }
+          centro.classList.remove('mj-pasta--entra');
+          diag.classList.add('mj-diagrama--animado');
+          setTimeout(function(){
+            for (var m=0;m<pastas.length;m++) pastas[m].style.transitionDelay = '';
+          }, pastas.length*70 + 900);
+        });
       });
+    } else {
+      centro.classList.remove('mj-pasta--entra');
+      diag.classList.add('mj-diagrama--animado');
     }
+  }
 
-    function normalizar(s) {
-      return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-    }
-
-    function registrarRecente(id) {
-      recentes = [id].concat(recentes.filter(function (x) { return x !== id; })).slice(0, 6);
-      salvarJSON(STORAGE_RECENT, recentes);
-      renderRecentes();
-    }
-
-    function renderStats() {
-      document.getElementById('stat-modulos').textContent = MODULOS.filter(function (m) { return !m.guia; }).length;
-      document.getElementById('stat-guias').textContent = MODULOS.filter(function (m) { return m.guia; }).length;
-      document.getElementById('stat-favs').textContent = favs.length;
-    }
-
-    function renderRecentes() {
-      var itens = recentes.map(function (id) {
-        return MODULOS.find(function (m) { return m.id === id; });
-      }).filter(Boolean);
-      if (!itens.length) { elRecWrap.hidden = true; return; }
-      elRecWrap.hidden = false;
-      elRecList.innerHTML = itens.map(function (m) {
-        return '<a class="recent-chip" data-open="' + esc(m.id) + '" href="' + esc(m.url) + '" target="_blank" rel="noopener noreferrer">' +
-          '<span aria-hidden="true">' + esc(m.ico) + '</span> ' + esc(m.nome) + '</a>';
-      }).join('');
-    }
-
-    function categoriasLista() {
-      var mapa = {};
-      MODULOS.forEach(function (m) { mapa[m.cat] = (mapa[m.cat] || 0) + 1; });
-      var arr = [{ nome: 'Todos', count: MODULOS.length }];
-      if (favs.length) arr.push({ nome: 'Favoritos', count: favs.length });
-      Object.keys(mapa).forEach(function (k) { arr.push({ nome: k, count: mapa[k] }); });
-      return arr;
-    }
-
-    function renderCategorias() {
-      var lista = categoriasLista();
-      elCats.innerHTML = lista.map(function (c) {
-        var ativo = c.nome === catAtiva;
-        return '<button type="button" class="cat-btn" data-cat="' + esc(c.nome) + '" aria-pressed="' + ativo + '">' +
-          esc(c.nome) + '<span class="cnt">' + c.count + '</span></button>';
-      }).join('');
-    }
-
-    function renderGrid() {
-      var q = normalizar(termo);
-      var filtrados = MODULOS.filter(function (m) {
-        if (catAtiva === 'Favoritos' && favs.indexOf(m.id) === -1) return false;
-        if (catAtiva !== 'Todos' && catAtiva !== 'Favoritos' && m.cat !== catAtiva) return false;
-        if (!q) return true;
-        return normalizar(m.nome + ' ' + m.desc + ' ' + m.cat).indexOf(q) !== -1;
-      });
-
-      elTitulo.textContent = catAtiva === 'Todos' ? 'Todos os sistemas e guias' : catAtiva;
-      elContagem.textContent = filtrados.length + ' de ' + MODULOS.length + ' exibidos';
-
-      if (!filtrados.length) {
-        elGrid.innerHTML = '';
-        elVazio.hidden = false;
-        return;
+  var abasComercial = document.querySelectorAll('[data-view="comercial"] [data-aba]');
+  for (var a=0;a<abasComercial.length;a++){
+    abasComercial[a].addEventListener('click', function(){
+      for (var b=0;b<abasComercial.length;b++){
+        var ativa = abasComercial[b] === this;
+        abasComercial[b].classList.toggle('ativa', ativa);
+        abasComercial[b].setAttribute('aria-selected', ativa ? 'true' : 'false');
       }
-      elVazio.hidden = true;
-      elGrid.innerHTML = filtrados.map(function (m) {
-        var isFav = favs.indexOf(m.id) !== -1;
-        var badge = m.tag ? ' <span class="jm-badge jm-badge-warn">' + esc(m.tag) + '</span>' :
-                    m.guia ? ' <span class="jm-badge jm-badge-info">Guia</span>' : '';
-        return '<article class="card">' +
-          '<div class="card-top">' +
-            '<div class="card-ico ' + esc(m.cls) + '" aria-hidden="true">' + esc(m.ico) + '</div>' +
-            '<div class="card-head">' +
-              '<h3>' + esc(m.nome) + badge + '</h3>' +
-              '<span class="card-cat">' + esc(m.cat) + '</span>' +
-            '</div>' +
-            '<button type="button" class="fav-btn ' + (isFav ? 'on' : '') + '" data-fav="' + esc(m.id) + '" aria-label="' + (isFav ? 'Remover dos favoritos' : 'Adicionar aos favoritos') + '" title="Favoritar">' + (isFav ? '★' : '☆') + '</button>' +
-          '</div>' +
-          '<p class="card-desc">' + esc(m.desc) + '</p>' +
-          '<div class="card-foot">' +
-            '<a class="jm-btn jm-btn-primary open-main" data-open="' + esc(m.id) + '" href="' + esc(m.url) + '" target="_blank" rel="noopener noreferrer">Abrir ↗</a>' +
-            '<button type="button" class="jm-btn open-inline" data-inline="' + esc(m.id) + '" title="Abrir embutido aqui no portal">Aqui</button>' +
-          '</div>' +
-        '</article>';
-      }).join('');
-    }
-
-    function abrirInline(m) {
-      elWsTitle.textContent = m.nome;
-      elWsExt.href = m.url;
-      elWsFrame.src = m.url;
-      elWs.hidden = false;
-      document.body.style.overflow = 'hidden';
-      registrarRecente(m.id);
-    }
-
-    function fecharInline() {
-      elWs.hidden = true;
-      elWsFrame.src = 'about:blank';
-      document.body.style.overflow = '';
-    }
-
-    elWsFrame.addEventListener('load', function () {
-      try {
-        var doc = elWsFrame.contentDocument;
-        if (!doc || doc.getElementById('jm-embed')) return;
-        var st = doc.createElement('style');
-        st.id = 'jm-embed';
-        st.textContent = '.sidebar{display:none!important}.conteudo{width:100%}';
-        doc.head.appendChild(st);
-      } catch (e) {}
+      mostrarDiagrama('comercial', this.getAttribute('data-aba'));
     });
+  }
 
-    document.getElementById('ws-fechar').addEventListener('click', fecharInline);
-
-    elCats.addEventListener('click', function (ev) {
-      var btn = ev.target.closest('[data-cat]');
-      if (!btn) return;
-      catAtiva = btn.getAttribute('data-cat');
-      renderCategorias();
-      renderGrid();
+  /* Ao trocar de secao pela sidebar ou pelos cartoes de inicio, renderiza o
+     diagrama da nova secao (a navegacao em si continua no script anterior). */
+  var alvos = document.querySelectorAll('[data-ir]');
+  for (var i=0;i<alvos.length;i++){
+    alvos[i].addEventListener('click', function(){
+      mostrarDiagrama(this.getAttribute('data-ir'));
     });
+  }
 
-    document.addEventListener('click', function (ev) {
-      var f = ev.target.closest('[data-fav]');
-      if (f) {
-        var id = f.getAttribute('data-fav');
-        var i = favs.indexOf(id);
-        if (i === -1) favs.push(id); else favs.splice(i, 1);
-        salvarJSON(STORAGE_FAVS, favs);
-        if (catAtiva === 'Favoritos' && !favs.length) catAtiva = 'Todos';
-        renderStats();
-        renderCategorias();
-        renderGrid();
-        return;
-      }
-      var inl = ev.target.closest('[data-inline]');
-      if (inl) {
-        var mi = MODULOS.find(function (x) { return x.id === inl.getAttribute('data-inline'); });
-        if (mi) abrirInline(mi);
-        return;
-      }
-      var op = ev.target.closest('[data-open]');
-      if (op) registrarRecente(op.getAttribute('data-open'));
-    });
+  /* Se uma secao com diagrama ja estiver visivel ao carregar, renderiza. */
+  var visiveis = document.querySelectorAll('.mj-secao:not([hidden])');
+  for (var v=0;v<visiveis.length;v++){
+    if (visiveis[v].hasAttribute('data-diagrama')) mostrarDiagrama(visiveis[v].getAttribute('data-view'));
+  }
 
-    elBusca.addEventListener('input', function () {
-      termo = elBusca.value;
-      renderGrid();
-    });
-
-    document.getElementById('reset-busca').addEventListener('click', function () {
-      termo = '';
-      catAtiva = 'Todos';
-      elBusca.value = '';
-      renderCategorias();
-      renderGrid();
-    });
-
-    document.getElementById('limpar-recentes').addEventListener('click', function () {
-      recentes = [];
-      salvarJSON(STORAGE_RECENT, recentes);
-      renderRecentes();
-    });
-
-    document.addEventListener('keydown', function (ev) {
-      if ((ev.key === '/' && document.activeElement !== elBusca && elWs.hidden) ||
-          ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'k')) {
-        ev.preventDefault();
-        elBusca.focus();
-      } else if (ev.key === 'Escape' && !elWs.hidden) {
-        fecharInline();
-      }
-    });
-
-    renderStats();
-    renderRecentes();
-    renderCategorias();
-    renderGrid();
-  })();
-  </script>
+  /* Reposiciona o diagrama visivel ao redimensionar a janela (sem replay). */
+  var resizeTimer = null;
+  window.addEventListener('resize', function(){
+    if (resizeTimer) clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function(){
+      var diag = document.querySelector('.mj-diagrama');
+      if (!diag) return;
+      var secao = diag.closest ? diag.closest('[data-view]') : diag.parentElement;
+      if (!secao || secao.hidden) return;
+      var centro = diag.querySelector('.mj-pasta-central');
+      var pastas = diag.querySelectorAll('.mj-pasta:not(.mj-pasta-central)');
+      var svg = diag.querySelector('svg.mj-setas');
+      diag.classList.add('mj-diagrama--estatico');
+      posicionar(diag, centro, pastas, svg, false);
+      setTimeout(function(){ diag.classList.remove('mj-diagrama--estatico'); }, 50);
+    }, 200);
+  });
+})();
+</script>
+<script>
+(function(){
+var WA="https://wa.me/5585981931133?text=";
+function lk(m){return WA+encodeURIComponent(m)}
+function bind(){[].forEach.call(document.querySelectorAll("[data-wa]"),function(a){a.href=lk(a.getAttribute("data-wa"));a.target="_blank";a.rel="noopener"})}
+bind();
+var D={
+arm:{n:"Armazenados e não expostos",d:"tenho produto guardado que não chegou à prateleira",t:"Saiba o que está guardado no depósito e o que ainda precisa ir para a área de venda.",l:["Veja o que está guardado no depósito","Identifique o que ainda não foi exposto","Acompanhe a reposição da área de venda"]},
+inv:{n:"Conta Certa - Inventários",d:"não confio nas minhas contagens de estoque",t:"Faça inventários gerais, cíclicos e rotativos e acompanhe os resultados por loja, categoria, subcategoria, família e produto.",l:["Inventários gerais, cíclicos e rotativos","Acompanhamento das contagens","Relatórios em cinco níveis"]},
+res:{n:"Ressuprimento Automático",d:"faço os pedidos de reposição na mão",t:"Deixe o sistema fazer os pedidos de acordo com a venda e o estoque e enviar por e-mail para abastecer as lojas.",l:["Pedidos calculados pela venda e pelo estoque","Gerenciamento dos pedidos","Envio por e-mail para abastecer as lojas"]}};
+var out=document.getElementById("res"),opts=[].slice.call(document.querySelectorAll(".opt"));
+opts.forEach(function(b){b.addEventListener("click",function(){
+  var d=D[b.getAttribute("data-k")];
+  opts.forEach(function(o){o.setAttribute("aria-pressed",o===b)});
+  out.hidden=false;
+  out.innerHTML="<p class='k'>Indicado para você</p><h3>"+d.n+"</h3><p>"+d.t+"</p><ul>"+d.l.map(function(x){return"<li>"+x+"</li>"}).join("")+"</ul><div class='row'><a class='btn wa' target='_blank' rel='noopener' href='"+lk("Olá! Eu "+d.d+". Gostaria de uma demonstração do "+d.n+".")+"'>Pedir demonstração no WhatsApp</a><a class='btn lm' href='#sys-"+b.getAttribute("data-k")+"'>Ver o sistema</a></div>";
+})});
+out.addEventListener("click",function(e){var a=e.target.closest("a.lm");if(!a)return;var r=document.querySelector(a.getAttribute("href"));r.classList.remove("flash");void r.offsetWidth;r.classList.add("flash")});
+var E=[["arm","Cola 2 L: 240 no depósito, 0 na área de venda","Repor"],["inv","Corredor 3: 48 itens contados, 2 divergências","Conferir"],["res","Loja Norte: pedido gerado e enviado por e-mail","Enviado"],["arm","Detergente 500 ml: pronto para ir à prateleira","Expor"],["inv","Inventário cíclico da Loja Centro concluído","Concluído"],["res","Estoque baixo de Arroz 5 kg: pedido automático criado","Pedido"]];
+var NM={arm:"Armazenados e não expostos",inv:"Conta Certa",res:"Ressuprimento Automático"},feed=document.getElementById("feed"),i=0;
+function add(){var e=E[i++%E.length],d=document.createElement("div");d.className="ev";d.innerHTML="<span class='dot "+e[0]+"'></span><div><small>"+NM[e[0]]+"</small>"+e[1]+"</div><span class='ch "+e[0]+"'>"+e[2]+"</span>";feed.insertBefore(d,feed.firstChild);while(feed.children.length>4)feed.removeChild(feed.lastChild)}
+for(var k=0;k<4;k++)add();
+if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))setInterval(add,2600);
+})();
+</script>
+<script>
+(function(){
+var c=document.getElementById("mx"),x=c.getContext("2d"),fs=14,cols,g,
+reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+function size(){var p=c.parentElement;c.width=p.offsetWidth;c.height=p.offsetHeight;cols=Math.floor(c.width/fs);g=[];for(var i=0;i<cols;i++)g[i]=Math.random()*-c.height/fs}
+function step(){
+  x.fillStyle="rgba(0,0,0,0.1)";x.fillRect(0,0,c.width,c.height);
+  x.fillStyle="#00FF41";x.font=fs+"px monospace";
+  for(var i=0;i<cols;i++){
+    var n=g[i]+0.25;
+    if(n*fs>c.height)n=0;
+    if(Math.floor(n)!==Math.floor(g[i])||n===0)x.fillText(Math.random()<.5?"0":"1",i*fs,n*fs);
+    g[i]=n;
+  }
+}
+function loop(){step();requestAnimationFrame(loop)}
+window.addEventListener("resize",size);window.addEventListener("load",size);
+size();
+if(reduce){for(var k=0;k<300;k++)step()}else loop();
+})();
+</script>
+<script>
+(function(){
+var c=document.getElementById("bm"),x=c.getContext("2d"),fs=16,cols,g,
+reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+function size(){var p=c.parentElement;c.width=p.offsetWidth;c.height=p.offsetHeight;cols=Math.floor(c.width/fs);g=[];for(var i=0;i<cols;i++)g[i]=Math.random()*-c.height/fs}
+function step(){
+  x.fillStyle="rgba(7,17,26,0.1)";x.fillRect(0,0,c.width,c.height);
+  x.fillStyle="#00FF41";x.font=fs+"px monospace";
+  for(var i=0;i<cols;i++){
+    var n=g[i]+0.25;
+    if(n*fs>c.height)n=0;
+    if(Math.floor(n)!==Math.floor(g[i])||n===0)x.fillText(Math.random()<.5?"0":"1",i*fs,n*fs);
+    g[i]=n;
+  }
+}
+var vis=true;if(window.IntersectionObserver)new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(c.parentElement);function loop(){if(vis)step();requestAnimationFrame(loop)}
+window.addEventListener("resize",size);window.addEventListener("load",size);
+size();
+if(reduce){for(var k=0;k<300;k++)step()}else loop();
+})();
+</script>
 </body>
 </html>
