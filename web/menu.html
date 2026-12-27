@@ -238,7 +238,7 @@ nav .btn{margin-left:auto}
   .mj-diagrama svg.mj-setas line{transition:none!important;stroke-dashoffset:0!important;opacity:1!important}
 }
 
-/* Abas Base, Compras, Precificação, Negociações, Marketing e Cadastro Produtos do Comercial v20261226i */
+/* Abas Base, Compras, Precificação, Negociações, Marketing, Cadastro Produtos e Logistica do Comercial v20261227a */
 .mj-abas{display:flex;gap:4px;border-bottom:2px solid #d7e0ea;margin:-14px 0 14px;padding:0 2px}
 .mj-aba{appearance:none;border:1px solid #d7e0ea;border-bottom:0;background:#eef3f9;color:#35506e;font:600 14px Arial,sans-serif;padding:10px 22px;border-radius:9px 9px 0 0;cursor:pointer}
 .mj-aba.ativa{background:#fff;color:#173a6b;box-shadow:inset 0 3px 0 #2f7fd1;margin-bottom:-2px;padding-bottom:12px}
@@ -476,6 +476,7 @@ nav .btn{margin-left:auto}
         <button type="button" class="mj-aba" role="tab" aria-selected="false" data-aba="negociacoes">Negociações</button>
         <button type="button" class="mj-aba" role="tab" aria-selected="false" data-aba="marketing">Marketing</button>
         <button type="button" class="mj-aba" role="tab" aria-selected="false" data-aba="cadastro-produtos">Cadastro Produtos</button>
+        <button type="button" class="mj-aba" role="tab" aria-selected="false" data-aba="logistica">Logistica</button>
       </div>
       <div class="mj-aba-painel" role="tabpanel" aria-label="Base" data-painel="base"></div>
       <div class="mj-aba-painel" role="tabpanel" aria-label="Compras" data-painel="compras" hidden></div>
@@ -483,6 +484,7 @@ nav .btn{margin-left:auto}
       <div class="mj-aba-painel" role="tabpanel" aria-label="Negociações" data-painel="negociacoes" hidden></div>
       <div class="mj-aba-painel" role="tabpanel" aria-label="Marketing" data-painel="marketing" hidden></div>
       <div class="mj-aba-painel" role="tabpanel" aria-label="Cadastro Produtos" data-painel="cadastro-produtos" hidden></div>
+      <div class="mj-aba-painel" role="tabpanel" aria-label="Logistica" data-painel="logistica" hidden></div>
       <div class="mj-cards">
         <a class="mj-card" href="https://www.jmarysystems.com.br/Fornecedores/">
           <div class="mj-arte"><svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
@@ -929,6 +931,7 @@ nav .btn{margin-left:auto}
       var negociacoes = {'PONTOS EXTRAS':1};
       var marketing = {'ENCARTES':1};
       var cadastroProdutos = {'PRODUTOS':1,'CADASTRO DE PRODUTOS':1};
+      var logistica = {'AGENDAMENTO':1};
       var filtrados = [];
       for (var k=0;k<cartoes.length;k++){
         var titulo = cartoes[k].querySelector('.mj-titulo');
@@ -938,12 +941,14 @@ nav .btn{margin-left:auto}
         var ehNegociacoes = !!negociacoes[nomeTitulo];
         var ehMarketing = !!marketing[nomeTitulo];
         var ehCadastroProdutos = !!cadastroProdutos[nomeTitulo];
+        var ehLogistica = !!logistica[nomeTitulo];
         var mostrar = abaNome === 'compras' ? ehCompras
           : abaNome === 'vendas' ? ehVendas
           : abaNome === 'negociacoes' ? ehNegociacoes
           : abaNome === 'marketing' ? ehMarketing
           : abaNome === 'cadastro-produtos' ? ehCadastroProdutos
-          : (!ehCompras && !ehVendas && !ehNegociacoes && !ehMarketing && !ehCadastroProdutos);
+          : abaNome === 'logistica' ? ehLogistica
+          : (!ehCompras && !ehVendas && !ehNegociacoes && !ehMarketing && !ehCadastroProdutos && !ehLogistica);
         if (mostrar) filtrados.push(cartoes[k]);
       }
       cartoes = filtrados;
@@ -962,7 +967,7 @@ nav .btn{margin-left:auto}
     diag.appendChild(svg);
     var centro = document.createElement('div');
     centro.className = 'mj-pasta mj-pasta-central mj-pasta--entra';
-    var nomesCentro = {compras:'Compras', vendas:'Precificação', negociacoes:'Negociações', marketing:'Marketing', 'cadastro-produtos':'Cadastro Produtos'};
+    var nomesCentro = {compras:'Compras', vendas:'Precificação', negociacoes:'Negociações', marketing:'Marketing', 'cadastro-produtos':'Cadastro Produtos', logistica:'Logistica'};
     centro.innerHTML = '<span class="mj-pasta-aba"></span><span class="mj-pasta-faixa">'+esc(nome === 'comercial' && nomesCentro[abaNome] ? nomesCentro[abaNome] : secao.getAttribute('data-diagrama'))+'</span>';
     diag.appendChild(centro);
     var pastas = [];
